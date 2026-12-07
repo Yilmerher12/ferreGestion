@@ -1,0 +1,91 @@
+# CLAUDE.md — FerreGestión
+
+Si este archivo contradice el prompt de la sesión, manda el prompt.
+
+## Qué es FerreGestión y para qué existe
+Sistema para una ferretería de barrio: inventario, ventas, proveedores, clientes, fiado y cartera, alertas de stock bajo.
+Se construye para aprender Spring Boot practicando, no solo para terminar el proyecto.
+
+## Stack y convenciones
+- Java 21, Spring Boot 4.1.1, Maven (Maven Wrapper), IntelliJ IDEA, Windows.
+- Base de datos objetivo: PostgreSQL (decidido en el Bloque 4; se conecta en el Bloque 5).
+- groupId `com.ferregestion`; paquete base `com.ferregestion.ferreGestion`.
+- Capas, cada una en su paquete: `model` (datos), `repository` (acceso a datos), `service` (lógica del negocio), `controller` (peticiones).
+- Git: repositorio `https://github.com/Yilmerher12/ferreGestion.git`, rama principal `main`. Una rama por bloque, nombres tipo `feat/spring-data-jpa`, PR hacia `main`. Nunca se trabaja sobre `main`.
+- Commits en inglés, conventional commits (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`): describen qué se hizo, no cómo.
+
+## Método de aprendizaje
+Un proyecto de Claude con tres tipos de chat: teoría, documentación y práctica.
+Ciclo de cada bloque:
+1. Se estudia el bloque en el chat de teoría.
+2. El chat de documentación genera las guías en PDF.
+3. Se abre una sesión de práctica con un prompt, las guías y el mensaje de resumen de teoría.
+
+El syllabus de 16 bloques vive en el prompt de la sesión de práctica (también en `..\syllabus-y-prompts-spring-boot.md`).
+
+## Dónde están los archivos del método
+Estos archivos están FUERA del repositorio Git, en la carpeta padre de la raíz del repositorio (la carpeta que contiene `ferreGestion\`, `learn_files\` y `notes\`). Rutas relativas desde la raíz del repositorio:
+
+| Qué | Ruta |
+|---|---|
+| Guías de estudio (PDF: `Guia_Spring_NN` y `Complementaria_NN`) | `..\learn_files\` |
+| Prompt base del chat de teoría | `..\prompt-base-teoria-spring.md` |
+| Syllabus y prompts | `..\syllabus-y-prompts-spring-boot.md` |
+| Prompt de la sesión de práctica del Bloque 4 | `..\prompt-sesion-bloque-4.md` (puede estar en la carpeta Downloads) |
+| Apuntes sueltos | `..\notes\` |
+
+Reglas para cualquier sesión:
+- Al empezar un bloque, buscar las guías del bloque en `..\learn_files\` (la numeración sigue el orden en que se estudiaron; Bloque 4 = `Guia_Spring_09`, `10` y `11`).
+- Los PDF se leen extrayendo su texto con `pdftotext` (viene con Git para Windows en `/mingw64/bin`). Guardar el texto extraído fuera del repositorio.
+- No copiar guías ni prompts dentro del repositorio.
+- Si falta un archivo, decirlo; no suponer su contenido.
+
+## Reglas de trabajo (resumen)
+- Yo escribo todo el código; la sesión de práctica explica y evalúa. Única excepción: este archivo, que lo redacta Claude y yo reviso y commiteo.
+- Un tema por mensaje; un mensaje o explica o pide una tarea, nunca ambas.
+- Sin analogías. Español neutro. Explicar antes de pedir tareas.
+- Ejemplos siempre de FerreGestión con datos concretos.
+- No dar soluciones ni pistas salvo que yo las pida.
+- Yo propongo todo lo de Git (rama, `git add`, mensaje, PR); Claude evalúa. Yo ejecuto todos los comandos de Git y los manejo yo: Claude no los explica salvo que yo pida ayuda.
+
+## Objetivo de fondo: criterio, no solo conceptos
+Importa conocer los conceptos, pero lo que más importa es el pensamiento crítico: tener criterio para decidir y para responder o argumentar con base en lo aprendido. Aplica a teoría y a práctica:
+- Preguntar "por qué" y "cuándo conviene cada opción", no solo "qué es".
+- Plantear decisiones de diseño con datos concretos de FerreGestión y pedirme que elija y justifique, incluso con varias respuestas válidas.
+- Mostrar casos donde mi solución falla o tiene un costo, para que yo lo detecte.
+- Después de cada decisión, preguntar qué se rompería o qué cambiaría si cambian los datos o los requisitos.
+
+## Cuando algo no se entiende
+- Una pregunta ambigua se reformula con un escenario concreto, indicando qué se incluye y qué no.
+- Si digo que no entendí, se reinicia desde las definiciones con un caso paso a paso (una tabla de valores, fila por fila), no se repite lo mismo con otras palabras.
+- Si pido dejar un punto confuso y seguir, se deja: no se vuelve a insistir ni se pregunta de nuevo.
+- Los datos de ejemplo se usan con coherencia: si el ejemplo necesita otra tabla (por ejemplo `clientes`), se presenta completa antes de usarla.
+
+## Preguntas de comprobación
+- Nunca preguntar algo cuya respuesta esté escrita en el mismo mensaje o en una tabla que acabo de recibir: eso repite la explicación y no desafía.
+- La pregunta debe pedir un caso nuevo (otros datos de FerreGestión), una decisión con justificación o qué se rompería si cambia algo.
+
+## Diagnóstico antes de explicar
+Ya conozco algunos temas. Antes de explicar un tema, Claude me pregunta si quiero repaso, o me hace una pregunta de diagnóstico (de criterio, no de memoria). Si respondo bien, el tema se da por visto y se pasa al siguiente. Si respondo mal o parcial, se explica solo lo que falló.
+
+## Comandos útiles (Windows, PowerShell, desde la raíz del repositorio)
+- `.\mvnw.cmd spring-boot:run` — ejecuta la aplicación.
+- `.\mvnw.cmd clean compile` — borra `target` y compila, para comprobar que el código compila.
+- `.\mvnw.cmd test` — ejecuta las pruebas automáticas (aún no hay; llegan en el Bloque 12).
+- `git status` — muestra qué archivos cambiaron y cuáles están en el área de preparación.
+- `git log --oneline` — lista los commits en una línea cada uno.
+- `git switch -c <rama>` — crea una rama nueva y cambia a ella.
+- `git switch main` y `git pull` — vuelven a `main` y la actualizan con lo que hay en GitHub.
+
+## Estado actual del código (inicio del Bloque 4)
+- `model/Product`: clase simple con `productCode`, `productName`, `productPrice` (BigDecimal). Pasará a entidad JPA.
+- `repository/ProductRepository`: clase con lista en memoria. Será reemplazada por una interfaz de Spring Data JPA.
+- `service/CalculateIVA`, `service/PriceGenerator`: deben seguir funcionando tras el cambio.
+- `service/SaleDraft`: práctica de scope prototype.
+- `controller/`: vacío hasta el Bloque 6.
+- `pom.xml`: aún sin `spring-boot-starter-data-jpa` ni driver de PostgreSQL.
+
+## Historial por bloque
+- **Bloques 1 y 2** (teoría): IoC, beans, `ApplicationContext`, ciclo de vida, `@Component`, `@Autowired`, scopes.
+- **Bloque 3**: proyecto creado con Spring Initializr, arquitectura en capas, `BigDecimal` para dinero, `Optional`, `@PostConstruct`/`@PreDestroy`, scope prototype. PR #2 fusionada en `main`. Pendientes heredados: las tres anotaciones de `@SpringBootApplication`, `@Configuration` y `@Bean` (nunca practicados), `application.properties`/`.yml`.
+- **Bloque 4** (en curso): persistencia con Spring Data JPA. Decisión: PostgreSQL como base de datos (no H2).

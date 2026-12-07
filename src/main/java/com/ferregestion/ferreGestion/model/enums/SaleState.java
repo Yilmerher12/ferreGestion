@@ -1,5 +1,5 @@
 package com.ferregestion.ferreGestion.model.enums;
 
-public enum EstadoVenta {
+public enum SaleState {
     PENDIENTE, PAGADA, FIADA, ANULADA
 }

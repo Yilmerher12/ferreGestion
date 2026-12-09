@@ -41,7 +41,7 @@ Reglas para cualquier sesión:
 - Si falta un archivo, decirlo; no suponer su contenido.
 
 ## Reglas de trabajo (resumen)
-- Yo escribo todo el código; la sesión de práctica explica y evalúa. Única excepción: este archivo, que lo redacta Claude y yo reviso y commiteo.
+- División del trabajo (cambiada en el Bloque 4): yo hago el primer intento de cada tema nuevo y las decisiones de diseño con criterio (qué relación, qué cardinalidad, qué `fetch` y `cascade`, y por qué). Claude escribe el código repetitivo o que ya domino (constructores, getters y setters, anotaciones repetidas, adaptar capas) y me lo comenta con sus decisiones; yo reviso y commiteo. Lo importante es aprender conceptos y aplicarlos con criterio, no optimizar tiempo escribiendo.
 - Un tema por mensaje; un mensaje o explica o pide una tarea, nunca ambas.
 - Sin analogías. Español neutro. Explicar antes de pedir tareas.
 - Ejemplos siempre de FerreGestión con datos concretos.

@@ -2,8 +2,8 @@ package com.ferregestion.ferreGestion.model;
 
 import jakarta.persistence.*;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 
 @Entity
@@ -17,9 +17,9 @@ public class Category {
     @Column(nullable = false, unique = true, length = 50)
     private String categoryName;
 
-    // Lado inverso: la relación la escribe Product.categoryList
-    @ManyToMany(mappedBy = "categoryList")
-    private List<Product> productList = new ArrayList<>();
+    // Lado inverso: la relación la escribe Product.categorySet
+    @ManyToMany(mappedBy = "categorySet")
+    private Set<Product> productSet = new HashSet<>();
 
     public Category() {
     }
@@ -36,7 +36,7 @@ public class Category {
         this.categoryName = categoryName;
     }
 
-    public List<Product> getProductList() {
-        return productList;
+    public Set<Product> getProductSet() {
+        return productSet;
     }
 }

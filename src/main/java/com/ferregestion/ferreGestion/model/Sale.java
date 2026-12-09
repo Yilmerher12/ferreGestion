@@ -24,12 +24,14 @@ public class Sale {
     private LocalDateTime saleDate;
 
     // Sin nullable = false: las ventas al contado no tienen cliente registrado.
-    @ManyToOne(fetch = FetchType.LAZY)
+    // EAGER (por defecto): en las fiadas casi siempre se necesita el nombre del cliente.
+    @ManyToOne
     @JoinColumn(name = "cliente_id")
     private Customer customer;
 
-    // Lado inverso. Con cascade: los detalles pertenecen a la venta y no existen sin ella.
-    @OneToMany(mappedBy = "sale", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE})
+    // Lado inverso. Con cascade PERSIST y MERGE: los detalles pertenecen a la venta.
+    // Sin REMOVE: las ventas no se borran, se anulan (SaleState.ANULADA).
+    @OneToMany(mappedBy = "sale", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     private List<SaleDetail> detailList = new ArrayList<>();
 
     public Sale() {

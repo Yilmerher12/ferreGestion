@@ -3,8 +3,8 @@ package com.ferregestion.ferreGestion.model;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 
 @Entity
@@ -39,7 +39,7 @@ public class Product {
             joinColumns = @JoinColumn(name = "producto_id"),
             inverseJoinColumns = @JoinColumn(name = "categoria_id")
     )
-    private List<Category> categoryList = new ArrayList<>();
+    private Set<Category> categorySet = new HashSet<>();
 
     public Product() {
     }
@@ -88,7 +88,7 @@ public class Product {
         this.supplier = supplier;
     }
 
-    public List<Category> getCategoryList() {
-        return categoryList;
+    public Set<Category> getCategorySet() {
+        return categorySet;
     }
 }

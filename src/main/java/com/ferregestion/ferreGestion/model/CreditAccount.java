@@ -17,7 +17,8 @@ public class CreditAccount {
     private BigDecimal balance;
 
     // Lado propietario: la clave foránea está aquí, y es única (uno a uno).
-    @OneToOne(fetch = FetchType.LAZY)
+    // EAGER (por defecto): una cuenta casi siempre se consulta para saber de quién es.
+    @OneToOne
     @JoinColumn(name = "cliente_id", unique = true, nullable = false)
     private Customer customer;
 

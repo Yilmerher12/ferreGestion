@@ -48,6 +48,11 @@ Reglas para cualquier sesión:
 - No dar soluciones ni pistas salvo que yo las pida.
 - Yo propongo todo lo de Git (rama, `git add`, mensaje, PR); Claude evalúa. Yo ejecuto todos los comandos de Git y los manejo yo: Claude no los explica salvo que yo pida ayuda.
 
+## Contexto en cada tema nuevo
+- Cada tema o subtema nuevo empieza diciendo qué es, para qué sirve y cómo se relaciona con lo que ya se vio. No se supone que ya lo sé.
+- Todo código de ejemplo indica dónde vive (qué clase o capa) y si existe o no en el proyecto. No se usan variables, clases ni métodos sin mostrar de dónde salen.
+- Un nombre se usa siempre igual: clases, atributos y variables en inglés; solo tablas y columnas en español.
+
 ## Objetivo de fondo: criterio, no solo conceptos
 Importa conocer los conceptos, pero lo que más importa es el pensamiento crítico: tener criterio para decidir y para responder o argumentar con base en lo aprendido. Aplica a teoría y a práctica:
 - Preguntar "por qué" y "cuándo conviene cada opción", no solo "qué es".

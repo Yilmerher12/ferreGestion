@@ -47,6 +47,7 @@ Reglas para cualquier sesión:
 - Ejemplos siempre de FerreGestión con datos concretos.
 - No dar soluciones ni pistas salvo que yo las pida.
 - Yo propongo todo lo de Git (rama, `git add`, mensaje, PR); Claude evalúa. Yo ejecuto todos los comandos de Git y los manejo yo: Claude no los explica salvo que yo pida ayuda.
+- Modo ausente: si aviso que estoy fuera (por ejemplo, en el celular), sigo siendo el primero en responder, intentar el código y explicar que lo entiendo. Si me trabo al escribirlo, le doy permiso en el chat a Claude para escribirlo. En ese mismo mensaje puedo darle permiso para hacer `git commit`, nunca `git push`, y nunca se pegan credenciales o tokens en el chat. El permiso vale solo para lo que diga en ese mensaje. Los commits de Claude van sin firma: sin `Co-Authored-By` ni líneas de atribución de Claude.
 
 ## Contexto en cada tema nuevo
 - Cada tema o subtema nuevo empieza diciendo qué es, para qué sirve y cómo se relaciona con lo que ya se vio. No se supone que ya lo sé.

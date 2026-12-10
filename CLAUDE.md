@@ -8,7 +8,8 @@ Se construye para aprender Spring Boot practicando, no solo para terminar el pro
 
 ## Stack y convenciones
 - Java 21, Spring Boot 4.1.1, Maven (Maven Wrapper), IntelliJ IDEA, Windows.
-- Base de datos objetivo: PostgreSQL (decidido en el Bloque 4; se conecta en el Bloque 5).
+- Base de datos: PostgreSQL 17 en Docker (`docker-compose.yml`, servicio `ferre_db`, puerto 127.0.0.1:5435). Credenciales en `.env` (no se sube; plantilla `.env.example`).
+- CI: `.github/workflows/ci.yml` corre `mvnw verify` en cada PR hacia `main`, con Postgres temporal.
 - groupId `com.ferregestion`; paquete base `com.ferregestion.ferreGestion`.
 - Capas, cada una en su paquete: `model` (datos), `repository` (acceso a datos), `service` (lógica del negocio), `controller` (peticiones).
 - Git: repositorio `https://github.com/Yilmerher12/ferreGestion.git`, rama principal `main`. Una rama por bloque, nombres tipo `feat/spring-data-jpa`, PR hacia `main`. Nunca se trabaja sobre `main`.
@@ -84,7 +85,8 @@ Ya conozco algunos temas. Antes de explicar un tema, Claude me pregunta si quier
 ## Comandos útiles (Windows, PowerShell, desde la raíz del repositorio)
 - `.\mvnw.cmd spring-boot:run` — ejecuta la aplicación.
 - `.\mvnw.cmd clean compile` — borra `target` y compila, para comprobar que el código compila.
-- `.\mvnw.cmd test` — ejecuta las pruebas automáticas (aún no hay; llegan en el Bloque 12).
+- `docker compose up -d` — enciende PostgreSQL; sin la base encendida la aplicación y `mvnw test` no arrancan.
+- `.\mvnw.cmd test` — ejecuta las pruebas (hoy solo `contextLoads`; las reales llegan en el Bloque 12).
 - `git status` — muestra qué archivos cambiaron y cuáles están en el área de preparación.
 - `git log --oneline` — lista los commits en una línea cada uno.
 - `git switch -c <rama>` — crea una rama nueva y cambia a ella.
@@ -98,8 +100,8 @@ Ya conozco algunos temas. Antes de explicar un tema, Claude me pregunta si quier
 - `repository/`: una interfaz por entidad que extiende `JpaRepository<Entidad, UUID>`. `ProductRepository` tiene `findByProductCode`, `findAllByProductStockLessThan` y `findLowStockProducts` (`@Query`, equivalente al anterior, conservado por práctica).
 - `service/PriceGenerator` usa `findByProductCode`. `service/CalculateIVA`, `service/SaleDraft` sin cambios.
 - `controller/`: vacío hasta el Bloque 6.
-- `pom.xml`: tiene `spring-boot-starter-data-jpa`; falta el driver de PostgreSQL.
-- La aplicación todavía no arranca: no hay base de datos ni `application.properties` (Bloque 5). En el Bloque 4 solo se verificó que el proyecto compila, y las consultas con `@Query` no se han validado contra una base.
+- `pom.xml`: `spring-boot-starter-data-jpa` y el driver `postgresql` (runtime).
+- Bloque 5 en curso: `application.properties` lee `DB_URL`, `DB_USER` y `DB_PASSWORD` (de `.env` o del entorno), con `ddl-auto=update` provisional hasta tener migraciones (Flyway, por decidir). Las consultas con `@Query` aún no se validan contra la base: se hace al arrancar por primera vez.
 
 ## Historial por bloque
 - **Bloques 1 y 2** (teoría): IoC, beans, `ApplicationContext`, ciclo de vida, `@Component`, `@Autowired`, scopes.

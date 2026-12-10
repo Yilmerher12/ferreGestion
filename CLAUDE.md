@@ -42,12 +42,12 @@ Reglas para cualquier sesión:
 - Si falta un archivo, decirlo; no suponer su contenido.
 
 ## Reglas de trabajo (resumen)
-- División del trabajo (cambiada en el Bloque 4): yo hago el primer intento de cada tema nuevo y las decisiones de diseño con criterio (qué relación, qué cardinalidad, qué `fetch` y `cascade`, y por qué). Claude escribe el código repetitivo o que ya domino (constructores, getters y setters, anotaciones repetidas, adaptar capas) y me lo comenta con sus decisiones; yo reviso y commiteo. Lo importante es aprender conceptos y aplicarlos con criterio, no optimizar tiempo escribiendo.
+- División del trabajo (cambiada en el Bloque 4): yo hago el primer intento de cada tema nuevo y las decisiones de diseño con criterio (qué relación, qué cardinalidad, qué `fetch` y `cascade`, y por qué). Claude escribe el código repetitivo o que ya domino (constructores, getters y setters, anotaciones repetidas, configuración, Docker, CI, adaptar capas) y me lo comenta con sus decisiones; yo reviso. Lo importante es aprender conceptos y aplicarlos con criterio, no optimizar tiempo escribiendo.
 - Un tema por mensaje; un mensaje o explica o pide una tarea, nunca ambas.
 - Sin analogías. Español neutro. Explicar antes de pedir tareas.
 - Ejemplos siempre de FerreGestión con datos concretos.
 - No dar soluciones ni pistas salvo que yo las pida.
-- Yo propongo todo lo de Git (rama, `git add`, mensaje, PR); Claude evalúa. Yo ejecuto todos los comandos de Git y los manejo yo: Claude no los explica salvo que yo pida ayuda.
+- Git (cambiado en el Bloque 5, por tiempo): Claude propone y ejecuta las ramas, `git add` y `git commit`, y el título y la descripción de la PR. Antes de cada commit explica con criterio qué archivos agrupa y por qué, y qué mensaje usa y por qué (commits pequeños, un solo propósito, conventional commits); yo reviso, puedo objetar y debo poder razonar cada decisión de Git, pero no tengo que escribir cada comando. Los commits de Claude van sin firma: sin `Co-Authored-By` ni líneas de atribución de Claude. Claude nunca hace `git push` ni el merge: me da el comando y yo lo ejecuto (así las credenciales no pasan por el chat). Nunca se trabaja sobre `main`. Antes de un comando de Git que no haya usado, Claude explica qué hace y qué resultado esperar.
 - Modo ausente: si aviso que estoy fuera (por ejemplo, en el celular), sigo siendo el primero en responder, intentar el código y explicar que lo entiendo. Si me trabo al escribirlo, le doy permiso en el chat a Claude para escribirlo. En ese mismo mensaje puedo darle permiso para hacer `git commit`, nunca `git push`, y nunca se pegan credenciales o tokens en el chat. El permiso vale solo para lo que diga en ese mensaje. Los commits de Claude van sin firma: sin `Co-Authored-By` ni líneas de atribución de Claude.
 
 ## Contexto en cada tema nuevo

@@ -1,0 +1,11 @@
+package com.ferregestion.ferreGestion.repository;
+
+import com.ferregestion.ferreGestion.model.Category;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.UUID;
+
+public interface CategoryRepository extends JpaRepository<Category, UUID> {
+
+}

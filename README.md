@@ -56,8 +56,8 @@ El proyecto avanza en paralelo con un plan de 16 bloques de Spring Boot:
 | --- | --- | --- |
 | 1 | Framework, Spring, Spring Boot, Inversión de Control, Bean, `ApplicationContext` | Cerrado |
 | 2 | Ciclo de vida de un Bean, `@Autowired`, `@Configuration` y `@Bean`, scopes | Cerrado |
-| 3 | Creación del proyecto y arquitectura en capas | En curso |
-| 4 | Persistencia con Spring Data JPA | Pendiente |
+| 3 | Creación del proyecto y arquitectura en capas | Cerrado |
+| 4 | Persistencia con Spring Data JPA | Cerrado |
 | 5 | Conexión a base de datos real | Pendiente |
 | 6 | API REST | Pendiente |
 | 7 | Validaciones | Pendiente |

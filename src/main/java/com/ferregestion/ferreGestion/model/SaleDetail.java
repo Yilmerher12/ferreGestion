@@ -21,7 +21,7 @@ public class SaleDetail {
     private BigDecimal momentPrice;
 
     // Sin cascade: el producto existe por su cuenta.
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "producto_id", nullable = false)
     private Product product;
 

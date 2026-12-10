@@ -28,7 +28,7 @@ public class Product {
     private int productStock;
 
     // Todo producto tiene un proveedor. Sin cascade: el proveedor existe por su cuenta.
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "proveedor_id", nullable = false)
     private Supplier supplier;
 

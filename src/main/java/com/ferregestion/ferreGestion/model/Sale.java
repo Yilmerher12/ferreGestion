@@ -24,8 +24,8 @@ public class Sale {
     private LocalDateTime saleDate;
 
     // Sin nullable = false: las ventas al contado no tienen cliente registrado.
-    // EAGER (por defecto): en las fiadas casi siempre se necesita el nombre del cliente.
-    @ManyToOne
+    // LAZY: el cliente se trae con JOIN FETCH en las consultas que lo necesiten.
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "cliente_id")
     private Customer customer;
 

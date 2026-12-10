@@ -1,33 +1,94 @@
 package com.ferregestion.ferreGestion.model;
 
-import java.math.BigDecimal;
+import jakarta.persistence.*;
 
+import java.math.BigDecimal;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+
+@Entity
+@Table(name = "productos")
 public class Product {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
+
+    @Column(unique = true, nullable = false, length = 8)
     private String productCode;
+
+    @Column(nullable = false, length = 100)
     private String productName;
+
+    @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal productPrice;
 
-    public Product(String productCode, String productName, BigDecimal productPrice) {
-        this.productCode = productCode;
-        this.productName = productName;
-        this.productPrice = productPrice;
+    @Column(nullable = false)
+    private int productStock;
+
+    // Todo producto tiene un proveedor. Sin cascade: el proveedor existe por su cuenta.
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "proveedor_id", nullable = false)
+    private Supplier supplier;
+
+    // Lado propietario: escribe la tabla intermedia productos_categorias.
+    @ManyToMany
+    @JoinTable(
+            name = "productos_categorias",
+            joinColumns = @JoinColumn(name = "producto_id"),
+            inverseJoinColumns = @JoinColumn(name = "categoria_id")
+    )
+    private Set<Category> categorySet = new HashSet<>();
+
+    public Product() {
+    }
+
+    public UUID getId() {
+        return id;
     }
 
     public String getProductCode() {
         return productCode;
     }
 
+    public void setProductCode(String productCode) {
+        this.productCode = productCode;
+    }
+
     public String getProductName() {
         return productName;
+    }
+
+    public void setProductName(String productName) {
+        this.productName = productName;
     }
 
     public BigDecimal getProductPrice() {
         return productPrice;
     }
 
-    @Override
-    public String toString() {
-        return "productCode: " + productCode+ ", productName: " + productName +
-                ", productPrice: " + productPrice;
+    public void setProductPrice(BigDecimal productPrice) {
+        this.productPrice = productPrice;
+    }
+
+    public int getProductStock() {
+        return productStock;
+    }
+
+    public void setProductStock(int productStock) {
+        this.productStock = productStock;
+    }
+
+    public Supplier getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(Supplier supplier) {
+        this.supplier = supplier;
+    }
+
+    public Set<Category> getCategorySet() {
+        return categorySet;
     }
 }

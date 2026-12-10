@@ -90,15 +90,18 @@ Ya conozco algunos temas. Antes de explicar un tema, Claude me pregunta si quier
 - `git switch -c <rama>` — crea una rama nueva y cambia a ella.
 - `git switch main` y `git pull` — vuelven a `main` y la actualizan con lo que hay en GitHub.
 
-## Estado actual del código (inicio del Bloque 4)
-- `model/Product`: clase simple con `productCode`, `productName`, `productPrice` (BigDecimal). Pasará a entidad JPA.
-- `repository/ProductRepository`: clase con lista en memoria. Será reemplazada por una interfaz de Spring Data JPA.
-- `service/CalculateIVA`, `service/PriceGenerator`: deben seguir funcionando tras el cambio.
-- `service/SaleDraft`: práctica de scope prototype.
+## Estado actual del código (final del Bloque 4)
+- `model/`: siete entidades JPA con UUID como id: `Product`, `Supplier`, `Category`, `Customer`, `CreditAccount`, `Sale`, `SaleDetail`, y el enum `enums/SaleState` (`PENDIENTE`, `PAGADA`, `FIADA`, `ANULADA`).
+- Relaciones: `Product` N:1 `Supplier`; `Product` N:M `Category` (`@JoinTable` en `Product`, con `Set`); `Sale` N:1 `Customer` (opcional: las ventas al contado no tienen cliente); `Sale` 1:N `SaleDetail` (con `cascade` PERSIST y MERGE, sin REMOVE: las ventas se anulan, no se borran); `SaleDetail` N:1 `Product`; `Customer` 1:1 `CreditAccount` (clave foránea única en `cuentas_fiado`). Lado inverso declarado en las dos direcciones.
+- `fetch`: todos los `@ManyToOne` y el `@OneToOne` propietario están en `LAZY`; las colecciones y `Customer.creditAccount` usan el valor por defecto. Lo que haga falta se trae con `JOIN FETCH` en la consulta.
+- `SaleDetail.momentPrice` guarda el precio unitario del momento de la venta. El servicio de ventas (bloque futuro) debe copiarlo desde `Product.productPrice`; el subtotal se calcula, no se guarda.
+- `repository/`: una interfaz por entidad que extiende `JpaRepository<Entidad, UUID>`. `ProductRepository` tiene `findByProductCode`, `findAllByProductStockLessThan` y `findLowStockProducts` (`@Query`, equivalente al anterior, conservado por práctica).
+- `service/PriceGenerator` usa `findByProductCode`. `service/CalculateIVA`, `service/SaleDraft` sin cambios.
 - `controller/`: vacío hasta el Bloque 6.
-- `pom.xml`: aún sin `spring-boot-starter-data-jpa` ni driver de PostgreSQL.
+- `pom.xml`: tiene `spring-boot-starter-data-jpa`; falta el driver de PostgreSQL.
+- La aplicación todavía no arranca: no hay base de datos ni `application.properties` (Bloque 5). En el Bloque 4 solo se verificó que el proyecto compila, y las consultas con `@Query` no se han validado contra una base.
 
 ## Historial por bloque
 - **Bloques 1 y 2** (teoría): IoC, beans, `ApplicationContext`, ciclo de vida, `@Component`, `@Autowired`, scopes.
 - **Bloque 3**: proyecto creado con Spring Initializr, arquitectura en capas, `BigDecimal` para dinero, `Optional`, `@PostConstruct`/`@PreDestroy`, scope prototype. PR #2 fusionada en `main`. Pendientes heredados: las tres anotaciones de `@SpringBootApplication`, `@Configuration` y `@Bean` (nunca practicados), `application.properties`/`.yml`.
-- **Bloque 4** (en curso): persistencia con Spring Data JPA. Decisión: PostgreSQL como base de datos (no H2).
+- **Bloque 4** (práctica terminada; cierre pendiente): persistencia con Spring Data JPA. Decisión: PostgreSQL como base de datos (no H2). Vimos entidades y relaciones (lado propietario e inverso, `fetch`, `cascade`), `JpaRepository` (la interfaz vacía, el proxy y `SimpleJpaRepository`), consultas por nombre, JPQL con `@Query` y `@Param`, `JOIN`, `LEFT JOIN` y `JOIN FETCH`. Decisión de diseño: relaciones en `LAZY` y `JOIN FETCH` donde haga falta. Pendientes: las tres anotaciones de `@SpringBootApplication`, `@Configuration` y `@Bean` (se dejaron para el final del bloque), preguntas de relación de cierre, y `application.properties` (va en el Bloque 5, junto con la conexión a PostgreSQL). Por investigar con el dueño: si un producto tiene uno o varios proveedores.

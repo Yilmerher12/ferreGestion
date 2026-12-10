@@ -1,0 +1,23 @@
+# Solo la base de datos. La aplicación Spring Boot corre desde IntelliJ o con .\mvnw spring-boot:run.
+# Los valores salen de .env (copia de .env.example). .env nunca se sube a Git.
+services:
+  ferre_db:
+    image: postgres:17-alpine
+    container_name: ferre_db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?falta POSTGRES_DB en .env}
+      POSTGRES_USER: ${POSTGRES_USER:?falta POSTGRES_USER en .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD en .env}
+    ports:
+      # 127.0.0.1: solo este computador entra. 5435 evita chocar con VerdeApp (5433 y 5434).
+      - "127.0.0.1:${POSTGRES_PORT:-5435}:5432"
+    volumes:
+      - ferre_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  ferre_db_data:

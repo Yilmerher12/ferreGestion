@@ -19,7 +19,7 @@ public class PriceGenerator {
     }
 
     public String generatePriceReport (String productCode, BigDecimal productQuantity){
-        Optional<Product> optionalProduct = productRepository.getProductByCode(productCode);
+        Optional<Product> optionalProduct = productRepository.findByProductCode(productCode);
 
         if (optionalProduct.isEmpty()){
             return "no existe el producto";

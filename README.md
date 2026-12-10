@@ -1,8 +1,8 @@
 # FerreGestión
 
-Sistema de gestión para una ferretería de barrio en Bogotá, desarrollado con Java 21, Spring Boot y Maven. Es un proyecto de práctica: lo construyo módulo a módulo mientras aprendo Spring Boot, y todo el código lo escribo yo.
+Sistema de gestión para una ferretería de barrio en Bogotá, desarrollado con Java 21, Spring Boot y Maven. Es un proyecto de práctica: lo construyo módulo a módulo mientras aprendo Spring Boot, y las decisiones de diseño y el primer intento de cada tema los hago yo.
 
-> **Estado:** en construcción. Actualmente en el Bloque 3 de mi ruta de aprendizaje (arquitectura en capas).
+> **Estado:** en construcción. Bloque 4 cerrado (persistencia con Spring Data JPA). Siguiente: Bloque 5 (conexión a PostgreSQL).
 
 ## Qué quiere resolver
 
@@ -20,7 +20,8 @@ Hoy el proyecto solo tiene la base de la arquitectura; las funcionalidades se ir
 - Java 21
 - Spring Boot
 - Maven (con Maven Wrapper incluido, no hace falta instalar Maven)
-- Base de datos real (PostgreSQL o MySQL, aún por elegir; se incorpora en los bloques de persistencia)
+- Spring Data JPA y PostgreSQL 17
+- Docker Compose (solo para la base de datos) y GitHub Actions (CI)
 
 ## Estructura actual
 
@@ -28,25 +29,27 @@ El código vive en `src/main/java/com/ferregestion/ferreGestion/` y sigue una ar
 
 | Paquete | Contenido actual |
 | --- | --- |
-| `model` | `Product`: la entidad que representa un producto. |
-| `repository` | `ProductRepository`: acceso a productos, por ahora guardados en memoria (sin base de datos). |
-| `service` | `CalculateIVA` y `PriceGenerator`: lógica de cálculo de IVA y precios. |
-| `controller` | Pendiente: se construirá cuando llegue la capa web. |
+| `model` | Siete entidades JPA (`Product`, `Supplier`, `Category`, `Customer`, `CreditAccount`, `Sale`, `SaleDetail`) y el enum `SaleState`. |
+| `repository` | Una interfaz `JpaRepository` por entidad. |
+| `service` | `CalculateIVA`, `PriceGenerator` y `SaleDraft`: cálculo de IVA y precios, y borrador de venta. |
+| `controller` | Pendiente: se construirá en el Bloque 6 (API REST). |
 
-Todavía no hay base de datos ni endpoints.
+Todavía no hay endpoints.
 
 ## Cómo ejecutarlo
 
-Requisitos: tener instalado el JDK 21.
+Requisitos: JDK 21 y Docker Desktop.
 
 En Windows (PowerShell), desde la raíz del repositorio:
 
 ```powershell
-.\mvnw spring-boot:run
-.\mvnw test
+cp .env.example .env              # una sola vez; cambia la contraseña si quieres
+docker compose up -d              # enciende PostgreSQL (puerto 5435, solo local)
+.\mvnw spring-boot:run            # arranca la aplicación
+.\mvnw test                       # pruebas (necesitan la base encendida)
 ```
 
-En Linux o macOS se usa `./mvnw` en lugar de `.\mvnw`.
+En Linux o macOS se usa `./mvnw` en lugar de `.\mvnw`. El archivo `.env` no se sube a Git.
 
 ## Ruta de aprendizaje
 
@@ -58,7 +61,7 @@ El proyecto avanza en paralelo con un plan de 16 bloques de Spring Boot:
 | 2 | Ciclo de vida de un Bean, `@Autowired`, `@Configuration` y `@Bean`, scopes | Cerrado |
 | 3 | Creación del proyecto y arquitectura en capas | Cerrado |
 | 4 | Persistencia con Spring Data JPA | Cerrado |
-| 5 | Conexión a base de datos real | Pendiente |
+| 5 | Conexión a base de datos real | En curso |
 | 6 | API REST | Pendiente |
 | 7 | Validaciones | Pendiente |
 | 8 | Manejo global de excepciones | Pendiente |
@@ -75,11 +78,11 @@ El proyecto avanza en paralelo con un plan de 16 bloques de Spring Boot:
 
 - **Ramas:** `main` siempre contiene código que compila. Cada bloque o tarea se desarrolla en una rama propia (por ejemplo `feat/product-service`) y se integra a `main` mediante un Pull Request.
 - **Commits:** en inglés, con prefijo de tipo (`feat:`, `fix:`, `docs:`, `chore:`), por ejemplo `feat: add product model, in-memory repository and pricing services`.
-- **Pruebas:** por ahora se ejecutan de forma local con `.\mvnw test` antes de abrir un Pull Request. La ejecución automática de tests con GitHub Actions se incorporará en el Bloque 12.
+- **Pruebas:** por ahora se ejecutan de forma local con `.\mvnw test` antes de abrir un Pull Request. Cada Pull Request hacia `main` corre `mvnw verify` en GitHub Actions (`.github/workflows/ci.yml`) con una base PostgreSQL temporal.
 
 ## Sobre cómo se construye
 
-Escribo todo el código yo mismo. Uso la IA como mentor y revisor: me explica conceptos y revisa mis cambios, pero no me da el código hecho. El objetivo es entender cada pieza y poder depurarla de forma autónoma.
+Uso la IA como mentor y revisor: me explica conceptos y revisa mis cambios. Yo hago el primer intento de cada tema y las decisiones de diseño; la IA escribe el código repetitivo (getters y setters, configuración, Docker, CI) y lo comenta. El objetivo es entender cada pieza y poder depurarla de forma autónoma.
 
 ## Autor
 

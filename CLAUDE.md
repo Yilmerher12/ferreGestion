@@ -8,7 +8,8 @@ Se construye para aprender Spring Boot practicando, no solo para terminar el pro
 
 ## Stack y convenciones
 - Java 21, Spring Boot 4.1.1, Maven (Maven Wrapper), IntelliJ IDEA, Windows.
-- Base de datos objetivo: PostgreSQL (decidido en el Bloque 4; se conecta en el Bloque 5).
+- Base de datos: PostgreSQL 17 en Docker (`docker-compose.yml`, servicio `ferre_db`, puerto 127.0.0.1:5435). Credenciales en `.env` (no se sube; plantilla `.env.example`).
+- CI: `.github/workflows/ci.yml` corre `mvnw verify` en cada PR hacia `main`, con Postgres temporal.
 - groupId `com.ferregestion`; paquete base `com.ferregestion.ferreGestion`.
 - Capas, cada una en su paquete: `model` (datos), `repository` (acceso a datos), `service` (lógica del negocio), `controller` (peticiones).
 - Git: repositorio `https://github.com/Yilmerher12/ferreGestion.git`, rama principal `main`. Una rama por bloque, nombres tipo `feat/spring-data-jpa`, PR hacia `main`. Nunca se trabaja sobre `main`.
@@ -41,12 +42,12 @@ Reglas para cualquier sesión:
 - Si falta un archivo, decirlo; no suponer su contenido.
 
 ## Reglas de trabajo (resumen)
-- División del trabajo (cambiada en el Bloque 4): yo hago el primer intento de cada tema nuevo y las decisiones de diseño con criterio (qué relación, qué cardinalidad, qué `fetch` y `cascade`, y por qué). Claude escribe el código repetitivo o que ya domino (constructores, getters y setters, anotaciones repetidas, adaptar capas) y me lo comenta con sus decisiones; yo reviso y commiteo. Lo importante es aprender conceptos y aplicarlos con criterio, no optimizar tiempo escribiendo.
+- División del trabajo (cambiada en el Bloque 4): yo hago el primer intento de cada tema nuevo y las decisiones de diseño con criterio (qué relación, qué cardinalidad, qué `fetch` y `cascade`, y por qué). Claude escribe el código repetitivo o que ya domino (constructores, getters y setters, anotaciones repetidas, configuración, Docker, CI, adaptar capas) y me lo comenta con sus decisiones; yo reviso. Lo importante es aprender conceptos y aplicarlos con criterio, no optimizar tiempo escribiendo.
 - Un tema por mensaje; un mensaje o explica o pide una tarea, nunca ambas.
 - Sin analogías. Español neutro. Explicar antes de pedir tareas.
 - Ejemplos siempre de FerreGestión con datos concretos.
 - No dar soluciones ni pistas salvo que yo las pida.
-- Yo propongo todo lo de Git (rama, `git add`, mensaje, PR); Claude evalúa. Yo ejecuto todos los comandos de Git y los manejo yo: Claude no los explica salvo que yo pida ayuda.
+- Git (cambiado en el Bloque 5, por tiempo): Claude propone y ejecuta las ramas, `git add` y `git commit`, y el título y la descripción de la PR. Antes de cada commit explica con criterio qué archivos agrupa y por qué, y qué mensaje usa y por qué (commits pequeños, un solo propósito, conventional commits); yo reviso, puedo objetar y debo poder razonar cada decisión de Git, pero no tengo que escribir cada comando. Los commits de Claude van sin firma: sin `Co-Authored-By` ni líneas de atribución de Claude. Claude nunca hace `git push` ni el merge: me da el comando y yo lo ejecuto (así las credenciales no pasan por el chat). Nunca se trabaja sobre `main`. Antes de un comando de Git que no haya usado, Claude explica qué hace y qué resultado esperar.
 - Modo ausente: si aviso que estoy fuera (por ejemplo, en el celular), sigo siendo el primero en responder, intentar el código y explicar que lo entiendo. Si me trabo al escribirlo, le doy permiso en el chat a Claude para escribirlo. En ese mismo mensaje puedo darle permiso para hacer `git commit`, nunca `git push`, y nunca se pegan credenciales o tokens en el chat. El permiso vale solo para lo que diga en ese mensaje. Los commits de Claude van sin firma: sin `Co-Authored-By` ni líneas de atribución de Claude.
 
 ## Contexto en cada tema nuevo
@@ -84,7 +85,8 @@ Ya conozco algunos temas. Antes de explicar un tema, Claude me pregunta si quier
 ## Comandos útiles (Windows, PowerShell, desde la raíz del repositorio)
 - `.\mvnw.cmd spring-boot:run` — ejecuta la aplicación.
 - `.\mvnw.cmd clean compile` — borra `target` y compila, para comprobar que el código compila.
-- `.\mvnw.cmd test` — ejecuta las pruebas automáticas (aún no hay; llegan en el Bloque 12).
+- `docker compose up -d` — enciende PostgreSQL; sin la base encendida la aplicación y `mvnw test` no arrancan.
+- `.\mvnw.cmd test` — ejecuta las pruebas (hoy solo `contextLoads`; las reales llegan en el Bloque 12).
 - `git status` — muestra qué archivos cambiaron y cuáles están en el área de preparación.
 - `git log --oneline` — lista los commits en una línea cada uno.
 - `git switch -c <rama>` — crea una rama nueva y cambia a ella.
@@ -98,8 +100,8 @@ Ya conozco algunos temas. Antes de explicar un tema, Claude me pregunta si quier
 - `repository/`: una interfaz por entidad que extiende `JpaRepository<Entidad, UUID>`. `ProductRepository` tiene `findByProductCode`, `findAllByProductStockLessThan` y `findLowStockProducts` (`@Query`, equivalente al anterior, conservado por práctica).
 - `service/PriceGenerator` usa `findByProductCode`. `service/CalculateIVA`, `service/SaleDraft` sin cambios.
 - `controller/`: vacío hasta el Bloque 6.
-- `pom.xml`: tiene `spring-boot-starter-data-jpa`; falta el driver de PostgreSQL.
-- La aplicación todavía no arranca: no hay base de datos ni `application.properties` (Bloque 5). En el Bloque 4 solo se verificó que el proyecto compila, y las consultas con `@Query` no se han validado contra una base.
+- `pom.xml`: `spring-boot-starter-data-jpa` y el driver `postgresql` (runtime).
+- Bloque 5 en curso: `application.properties` lee `DB_URL`, `DB_USER` y `DB_PASSWORD` (de `.env` o del entorno), con `ddl-auto=update` provisional hasta tener migraciones (Flyway, por decidir). Las consultas con `@Query` aún no se validan contra la base: se hace al arrancar por primera vez.
 
 ## Historial por bloque
 - **Bloques 1 y 2** (teoría): IoC, beans, `ApplicationContext`, ciclo de vida, `@Component`, `@Autowired`, scopes.

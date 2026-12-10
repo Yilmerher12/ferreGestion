@@ -1,0 +1,47 @@
+# Corre las pruebas en cada Pull Request hacia main y en cada push a main.
+# Postgres es un contenedor temporal: se crea y se destruye en cada ejecución.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Build y pruebas (Maven)
+    runs-on: ubuntu-24.04
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: ferregestion_test_db
+          POSTGRES_USER: ferre_user
+          POSTGRES_PASSWORD: solo-para-ci
+        ports:
+          - 5435:5432
+        options: >-
+          --health-cmd "pg_isready -U ferre_user -d ferregestion_test_db"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DB_URL: jdbc:postgresql://localhost:5435/ferregestion_test_db
+      DB_USER: ferre_user
+      DB_PASSWORD: solo-para-ci
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Build y pruebas
+        run: mvn -B verify

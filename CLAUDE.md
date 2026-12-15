@@ -47,8 +47,12 @@ Reglas para cualquier sesión:
 - Sin analogías. Español neutro. Explicar antes de pedir tareas.
 - Ejemplos siempre de FerreGestión con datos concretos.
 - No dar soluciones ni pistas salvo que yo las pida.
-- Git (cambiado en el Bloque 5, por tiempo): Claude propone y ejecuta las ramas, `git add` y `git commit`, y el título y la descripción de la PR. Antes de cada commit explica con criterio qué archivos agrupa y por qué, y qué mensaje usa y por qué (commits pequeños, un solo propósito, conventional commits); yo reviso, puedo objetar y debo poder razonar cada decisión de Git, pero no tengo que escribir cada comando. Los commits de Claude van sin firma: sin `Co-Authored-By` ni líneas de atribución de Claude. Claude nunca hace `git push` ni el merge: me da el comando y yo lo ejecuto (así las credenciales no pasan por el chat). Nunca se trabaja sobre `main`. Antes de un comando de Git que no haya usado, Claude explica qué hace y qué resultado esperar.
+- Git (cambiado otra vez en la práctica del Bloque 5): Claude propone las ramas, los `git add` y `git commit`, y el título y la descripción de la PR, y me da cada comando con su explicación; yo ejecuto todos. Se commitea cada parte terminada, no al final del bloque, por reversibilidad. Antes de cada commit explica con criterio qué archivos agrupa y por qué, y qué mensaje usa y por qué (commits pequeños, un solo propósito, conventional commits); yo reviso, puedo objetar y debo poder razonar cada decisión de Git, y ejecuto yo cada comando. Los commits de Claude van sin firma: sin `Co-Authored-By` ni líneas de atribución de Claude. Claude nunca hace `git push` ni el merge: me da el comando y yo lo ejecuto (así las credenciales no pasan por el chat). Nunca se trabaja sobre `main`. Antes de un comando de Git que no haya usado, Claude explica qué hace y qué resultado esperar.
 - Modo ausente: si aviso que estoy fuera (por ejemplo, en el celular), sigo siendo el primero en responder, intentar el código y explicar que lo entiendo. Si me trabo al escribirlo, le doy permiso en el chat a Claude para escribirlo. En ese mismo mensaje puedo darle permiso para hacer `git commit`, nunca `git push`, y nunca se pegan credenciales o tokens en el chat. El permiso vale solo para lo que diga en ese mensaje. Los commits de Claude van sin firma: sin `Co-Authored-By` ni líneas de atribución de Claude.
+
+- Comandos (Docker, Maven, Git): los ejecuto yo. La práctica me los da, cada uno con una explicación breve de para qué sirve. Si no entiendo uno, pregunto y se practica.
+- Desvíos: puedo preguntar cosas fuera del tema en los chats de teoría y de práctica. Se responden y después se retoma lo pendiente.
+- Si cambia la dinámica de trabajo, se actualizan este archivo y los prompts de teoría y práctica. Si se entiende algo nuevo o se corrige algo de la teoría, se genera un prompt para que el chat de documentación corrija las guías.
 
 ## Contexto en cada tema nuevo
 - Cada tema o subtema nuevo empieza diciendo qué es, para qué sirve y cómo se relaciona con lo que ya se vio. No se supone que ya lo sé.
@@ -78,6 +82,7 @@ Importa conocer los conceptos, pero lo que más importa es el pensamiento críti
 ## Preguntas de comprobación
 - Nunca preguntar algo cuya respuesta esté escrita en el mismo mensaje o en una tabla que acabo de recibir: eso repite la explicación y no desafía.
 - La pregunta debe pedir un caso nuevo (otros datos de FerreGestión), una decisión con justificación o qué se rompería si cambia algo.
+- Ritmo de los ejercicios (teoría y práctica): una pregunta por mensaje. Después de mi respuesta, doy feedback. Si el feedback es corto o no hace falta (respondí bien y no hay nada que agregar), envío la siguiente pregunta en el mismo mensaje. Si el feedback es largo, espero a que yo dé la orden de continuar.
 
 ## Diagnóstico antes de explicar
 Ya conozco algunos temas. Antes de explicar un tema, Claude me pregunta si quiero repaso, o me hace una pregunta de diagnóstico (de criterio, no de memoria). Si respondo bien, el tema se da por visto y se pasa al siguiente. Si respondo mal o parcial, se explica solo lo que falló.

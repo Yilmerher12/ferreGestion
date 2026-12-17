@@ -14,10 +14,10 @@ public class Customer {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(nullable = false)
+    @Column(name = "nombre_cliente", nullable = false)
     private String customerName;
 
-    @Column(nullable = false, length = 15)
+    @Column(name = "telefono_cliente", nullable = false, length = 15)
     private String customerPhone;
 
     // Lado inverso. Sin cascade: una deuda registrada no debe borrarse sola.

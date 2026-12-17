@@ -15,16 +15,16 @@ public class Product {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(unique = true, nullable = false, length = 8)
+    @Column(name = "codigo_producto", unique = true, nullable = false, length = 8)
     private String productCode;
 
-    @Column(nullable = false, length = 100)
+    @Column(name = "nombre_producto", nullable = false, length = 100)
     private String productName;
 
-    @Column(nullable = false, precision = 12, scale = 2)
+    @Column(name = "precio_producto", nullable = false, precision = 12, scale = 2)
     private BigDecimal productPrice;
 
-    @Column(nullable = false)
+    @Column(name = "stock_producto", nullable = false)
     private int productStock;
 
     // Todo producto tiene un proveedor. Sin cascade: el proveedor existe por su cuenta.

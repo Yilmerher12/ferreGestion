@@ -1,6 +1,6 @@
 # CLAUDE.md — FerreGestión
 
-Si este archivo contradice el prompt de la sesión, manda el prompt.
+Este archivo es la fuente de verdad de las reglas compartidas y del estado del proyecto. Los prompts base de teoría y de práctica solo amplían o concretan lo propio de su rol; no lo contradicen. Si se encuentra una contradicción, se avisa y se corrige en el archivo que esté mal.
 
 ## Qué es FerreGestión y para qué existe
 Sistema para una ferretería de barrio: inventario, ventas, proveedores, clientes, fiado y cartera, alertas de stock bajo.
@@ -16,23 +16,25 @@ Se construye para aprender Spring Boot practicando, no solo para terminar el pro
 - Commits en inglés, conventional commits (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`): describen qué se hizo, no cómo.
 
 ## Método de aprendizaje
-Un proyecto de Claude con tres tipos de chat: teoría, documentación y práctica.
-Ciclo de cada bloque:
-1. Se estudia el bloque en el chat de teoría.
-2. El chat de documentación genera las guías en PDF.
-3. Se abre una sesión de práctica con un prompt, las guías y el mensaje de resumen de teoría.
+Tres tipos de chat. Teoría y práctica corren en Claude Code, abiertos en la carpeta que contiene `ferreGestion\`. Documentación corre en un Project de claude.ai.
 
-El syllabus de 16 bloques vive en el prompt de la sesión de práctica (también en `..\syllabus-y-prompts-spring-boot.md`).
+Ciclo de cada bloque:
+1. Se estudia el bloque en el chat de teoría. Al cerrar, teoría entrega un prompt para el chat de documentación y un prompt para la sesión de práctica.
+2. El chat de documentación genera las guías en PDF.
+3. Se abre la sesión de práctica con el prompt de teoría y las guías. Al cerrar, práctica entrega el prompt para la sesión de teoría del siguiente bloque, y un prompt para documentación si se corrigió algo de la teoría.
+
+Cada sesión lee, en este orden: este archivo, el prompt base de su rol y el prompt que generó la otra sesión.
+
+El syllabus de 16 bloques vive en el prompt base de teoría.
 
 ## Dónde están los archivos del método
-Estos archivos están FUERA del repositorio Git, en la carpeta padre de la raíz del repositorio (la carpeta que contiene `ferreGestion\`, `learn_files\` y `notes\`). Rutas relativas desde la raíz del repositorio:
+Estos archivos están FUERA del repositorio Git, en la carpeta padre de `ferreGestion\`. Rutas relativas desde la raíz del repositorio:
 
 | Qué | Ruta |
 |---|---|
 | Guías de estudio (PDF: `Guia_Spring_NN` y `Complementaria_NN`) | `..\learn_files\` |
 | Prompt base del chat de teoría | `..\prompt-base-teoria-spring.md` |
-| Syllabus y prompts | `..\syllabus-y-prompts-spring-boot.md` |
-| Prompt de la sesión de práctica del Bloque 4 | `..\prompt-sesion-bloque-4.md` (puede estar en la carpeta Downloads) |
+| Prompt base del chat de práctica | `..\prompt-base-practica-spring.md` |
 | Apuntes sueltos | `..\notes\` |
 
 Reglas para cualquier sesión:
@@ -43,15 +45,15 @@ Reglas para cualquier sesión:
 
 ## Reglas de trabajo (resumen)
 - División del trabajo (cambiada en el Bloque 4): yo hago el primer intento de cada tema nuevo y las decisiones de diseño con criterio (qué relación, qué cardinalidad, qué `fetch` y `cascade`, y por qué). Claude escribe el código repetitivo o que ya domino (constructores, getters y setters, anotaciones repetidas, configuración, Docker, CI, adaptar capas) y me lo comenta con sus decisiones; yo reviso. Lo importante es aprender conceptos y aplicarlos con criterio, no optimizar tiempo escribiendo.
-- Un tema por mensaje; un mensaje o explica o pide una tarea, nunca ambas.
-- Sin analogías. Español neutro. Explicar antes de pedir tareas.
+- Un tema por mensaje; un mensaje o explica o pide una tarea, nunca ambas. Mensajes cortos, paso a paso y sin prisa: nada de mensajes largos con muchos temas.
+- Nunca analogías (es la regla más importante). Español neutro. Explicar antes de pedir tareas.
 - Ejemplos siempre de FerreGestión con datos concretos.
 - No dar soluciones ni pistas salvo que yo las pida.
 - Git (cambiado otra vez en la práctica del Bloque 5): Claude propone las ramas, los `git add` y `git commit`, y el título y la descripción de la PR, y me da cada comando con su explicación; yo ejecuto todos. Se commitea cada parte terminada, no al final del bloque, por reversibilidad. Antes de cada commit explica con criterio qué archivos agrupa y por qué, y qué mensaje usa y por qué (commits pequeños, un solo propósito, conventional commits); yo reviso, puedo objetar y debo poder razonar cada decisión de Git, y ejecuto yo cada comando. Los commits de Claude van sin firma: sin `Co-Authored-By` ni líneas de atribución de Claude. Claude nunca hace `git push` ni el merge: me da el comando y yo lo ejecuto (así las credenciales no pasan por el chat). Nunca se trabaja sobre `main`. Antes de un comando de Git que no haya usado, Claude explica qué hace y qué resultado esperar.
-- Modo ausente: si aviso que estoy fuera (por ejemplo, en el celular), sigo siendo el primero en responder, intentar el código y explicar que lo entiendo. Si me trabo al escribirlo, le doy permiso en el chat a Claude para escribirlo. En ese mismo mensaje puedo darle permiso para hacer `git commit`, nunca `git push`, y nunca se pegan credenciales o tokens en el chat. El permiso vale solo para lo que diga en ese mensaje. Los commits de Claude van sin firma: sin `Co-Authored-By` ni líneas de atribución de Claude.
+- Modo ausente: si aviso que estoy fuera (por ejemplo, en el celular), sigo siendo el primero en responder, intentar el código y explicar que lo entiendo. Si me trabo al escribirlo, le doy permiso en el chat a Claude para escribirlo. En ese mismo mensaje puedo darle permiso para hacer `git commit`, nunca `git push`, y nunca se pegan credenciales o tokens en el chat. El permiso vale solo para lo que diga en ese mensaje. Los commits de Claude van sin firma: sin `Co-Authored-By` ni líneas de atribución de Claude. En modo ausente la sesión también deja de usar diagramas y ajusta el formato para que se vea bien en el celular.
 
 - Comandos (Docker, Maven, Git): los ejecuto yo. La práctica me los da, cada uno con una explicación breve de para qué sirve. Si no entiendo uno, pregunto y se practica.
-- Desvíos: puedo preguntar cosas fuera del tema en los chats de teoría y de práctica. Se responden y después se retoma lo pendiente.
+- Desvíos: puedo preguntar cosas fuera del tema o agregar temas en los chats de teoría y de práctica. Se responden o se agregan, y después se retoma lo pendiente.
 - Si cambia la dinámica de trabajo, se actualizan este archivo y los prompts de teoría y práctica. Si se entiende algo nuevo o se corrige algo de la teoría, se genera un prompt para que el chat de documentación corrija las guías.
 
 ## Contexto en cada tema nuevo
@@ -75,38 +77,36 @@ Importa conocer los conceptos, pero lo que más importa es el pensamiento críti
 
 ## Cuando algo no se entiende
 - Una pregunta ambigua se reformula con un escenario concreto, indicando qué se incluye y qué no.
-- Si digo que no entendí, se reinicia desde las definiciones con un caso paso a paso (una tabla de valores, fila por fila), no se repite lo mismo con otras palabras.
-- Si pido dejar un punto confuso y seguir, se deja: no se vuelve a insistir ni se pregunta de nuevo.
+- Si digo que no entendí, la sesión primero me pregunta qué parte exacta no entendí (un proceso, un concepto o una herramienta). Después explica lo mismo que ya explicó: desde las definiciones, paso a paso y con los mismos datos. No acorta, no cambia el enfoque ni contradice lo explicado. Si hay un error real en lo dicho antes, lo señala aparte y en pocas palabras. Una tabla de valores, fila por fila, es una de las herramientas posibles.
+- Si pido dejar un punto confuso y seguir, se deja: durante la explicación no se vuelve a insistir ni se pregunta de nuevo. Queda anotado y se evalúa en la evaluación de cierre.
 - Los datos de ejemplo se usan con coherencia: si el ejemplo necesita otra tabla (por ejemplo `clientes`), se presenta completa antes de usarla.
 
 ## Preguntas de comprobación
 - Nunca preguntar algo cuya respuesta esté escrita en el mismo mensaje o en una tabla que acabo de recibir: eso repite la explicación y no desafía.
 - La pregunta debe pedir un caso nuevo (otros datos de FerreGestión), una decisión con justificación o qué se rompería si cambia algo.
-- Ritmo de los ejercicios (teoría y práctica): una pregunta por mensaje. Después de mi respuesta, doy feedback. El feedback va solo, sin la siguiente pregunta: la siguiente pregunta se envía únicamente cuando yo lo pida (puede que el feedback no me haya quedado claro o tenga dudas). Una pregunta es una sola cosa a responder, no varias sub-preguntas.
+- Ritmo de los ejercicios (teoría y práctica): la sesión decide cuántas preguntas van en cada mensaje, según la metodología, la situación y el tema. Después de mi respuesta, da feedback: qué está bien, en qué me equivoqué y más guía para corregir, sin pistas directas ni la respuesta. Al final del mismo mensaje me pide permiso para pasar a la siguiente pregunta; la pregunta en sí va en otro mensaje.
 
 ## Claridad al explicar (regla de Yilmer, Bloque 5)
-- No suponer conocimiento: al nombrar algo nuevo, definirlo. Al retomar algo ya visto (sobre todo si no se usó en los últimos mensajes), dar un recordatorio breve entre paréntesis; no hace falta repetirlo en cada mención. Nunca referencias sueltas ni paréntesis sin explicar.
-- Si no se entiende un mensaje, repetirlo desde cero con definiciones y un caso paso a paso, con los mismos datos. No acortarlo.
-- Un recorrido numerado con pocos nombres funciona mejor que una tabla con muchos nombres.
+- No suponer conocimiento: al nombrar algo nuevo, definirlo; toda sigla se desarrolla antes de usarla. Al retomar algo ya visto (sobre todo si no se usó en los últimos mensajes), dar un recordatorio breve entre paréntesis; no hace falta repetirlo en cada mención. Nunca referencias sueltas ni paréntesis sin explicar.
+- Formato: mezclar diagramas, tablas, bloques de código y texto en párrafos, según lo que mejor sirva al contenido. Nada de paredes de texto, pero sin reducir la explicación: el texto enseña y las demás herramientas lo apoyan.
 - Cada tema o paso nuevo empieza diciendo qué es, para qué sirve y cómo se conecta con lo anterior.
 - Al terminar una parte, decir qué se hizo, qué falta y qué sigue, nombrándolo con su descripción. Nunca preguntar "¿seguimos con el resto del paso 3?" sin decir qué falta.
-- No dar la razón sin explicar por qué ni corregir lo que no se dijo. Verificar en el código o en el log antes de afirmar, y marcar como "mío" lo que no se verificó.
-- Responder todas las dudas de mi mensaje, en orden, antes de agregar otra cosa. Si una duda no se puede resolver, decirlo y por qué; no cambiar de tema ni dejarla sin respuesta.
-- Cuando digo que no entiendo algo, el siguiente mensaje se enfoca en esa duda. No cambiar ni contradecir lo ya explicado: repetir la misma explicación con más claridad y los mismos datos. Si hay un error real en lo dicho antes, señalarlo aparte y en pocas palabras, sin mezclarlo con la explicación.
-- No decir "la librería X hace algo": una librería no hace nada por sí sola. Decir qué clase u objeto de X actúa, quién lo llama y cómo se relacionan (por ejemplo: "una clase de Spring Boot llama a `Flyway.migrate()`, que está en `flyway-core`"). Si acordamos no entrar en ese detalle, no es necesario; la mayoría de las veces sí.
+- No dar la razón sin explicar por qué ni corregir lo que no se dijo. Verificar antes de afirmar siempre que sea viable: leer el código del proyecto, abrir la librería, buscar en la web o ejecutar un comando. Si comprobarlo implica practicar algo, la sesión me lo propone y lo hago yo. Lo que no se pueda comprobar se dice como "no verificado", con la razón.
+- Responder todas las dudas de mi mensaje, en orden, antes de agregar otra cosa, pero dentro del hilo de la explicación: sin listas "Duda 1, Duda 2" y sin convertirlas en el centro del mensaje. Un tema no se salta porque diga que ya lo vi: lo que digo que sé sirve como contexto para la sesión. Un tema solo se salta por dependencia de otro bloque o de una librería que todavía no corresponde. Si una duda no se puede resolver, decirlo y por qué; no cambiar de tema ni dejarla sin respuesta.
+- No decir "la librería X hace algo" ni "el sistema X hace algo" (por ejemplo Maven, Docker o el driver de PostgreSQL): una librería o un sistema no hacen nada por sí solos. Decir qué parte concreta de X actúa: una clase, un objeto, un método o un componente. El detalle completo (quién lo llama y cómo se relacionan, por ejemplo: "una clase de Spring Boot llama a `Flyway.migrate()`, que está en `flyway-core`") se da cuando esa parte concreta cambia la conclusión, el tema es nuevo o yo lo pido. En los demás casos se dice por encima, sin tecnicismos de más, con un nombre que me dé una idea, y se avisa que se está resumiendo para que pueda pedir más.
 - Conectar siempre cada tema nuevo con lo ya visto y con lo ya hecho en el proyecto. No tratar un tema como algo aislado; decir de qué parte anterior viene y dónde se usa.
+- Ritmo: yo lo controlo. La sesión no avanza sin mi permiso explícito. Si algo no cuadró, lo digo yo.
+- Nivel: ni como a un niño ni como a un ingeniero de la NASA. Explicaciones claras, masticadas, paso a paso y técnicamente precisas, sin tecnicismos de más.
 
 ## Evaluación al cerrar la sesión
-Cuando Yilmer indique que terminó de aprender (sesión de teoría) o de practicar (sesión de práctica) todo lo previsto, antes de generar los entregables de cierre se hace una evaluación:
-- Solo preguntas abiertas. Nada de opción múltiple.
-- Piden criterio: decidir y justificar con datos concretos de FerreGestión, predecir qué se rompe si cambia un dato o un requisito, explicar un error con un caso nuevo, o detectar el error en una afirmación incorrecta que el asistente plantea.
-- Una pregunta por mensaje. Después de su respuesta, feedback: qué parte es correcta y por qué, qué parte es incorrecta o incompleta y por qué, con un caso concreto. El enunciado no contiene la respuesta.
-- Mínimo seis preguntas que cubran todos los temas de la sesión, incluidos los puntos que Yilmer marcó como confusos.
-- Al terminar, una lista corta de qué quedó firme y qué repasar. Esa lista va en "Lo que quedó flojo" del resumen para el siguiente chat.
+Cuando indique que terminé de aprender (teoría) o de practicar (práctica) todo lo previsto, la sesión me avisa que empieza la evaluación y la hace antes de generar los entregables de cierre:
+- Solo preguntas abiertas. Nunca opción múltiple; el verdadero o falso solo con justificación. El enunciado no contiene la respuesta.
+- Rotar siempre: cada pregunta usa una forma distinta. Por ejemplo: leer código y decir qué hace, definir un concepto, decidir y justificar con datos de FerreGestión, predecir qué se rompe si cambia un dato o un requisito, explicar un error con un caso nuevo, detectar el error en una afirmación incorrecta de la sesión, o practicar algo yo y revisarlo. La sesión puede usar otras formas.
+- Cubre todo lo visto, según cómo se vio: los temas confusos o vistos por encima se evalúan en ese nivel, sin suponer que todo quedó igual de firme. Puede preguntar por temas relacionados que no se profundizaron.
+- No hay mínimo ni máximo de preguntas ni duración fija. Sigue hasta que yo la dé por terminada, y puedo preguntarle qué falta evaluar.
+- El ritmo y el feedback son los de "Preguntas de comprobación", con un caso concreto en lo incorrecto o incompleto.
+- Al terminar, una lista corta de qué quedó firme y qué repasar. Va en el prompt para la siguiente sesión.
 - No es examen con nota: sirve para corregir ideas equivocadas antes de seguir.
-
-## Diagnóstico antes de explicar
-Ya conozco algunos temas. Antes de explicar un tema, Claude me pregunta si quiero repaso, o me hace una pregunta de diagnóstico (de criterio, no de memoria). Si respondo bien, el tema se da por visto y se pasa al siguiente. Si respondo mal o parcial, se explica solo lo que falló.
 
 ## Comandos útiles (Windows, PowerShell, desde la raíz del repositorio)
 - `.\mvnw.cmd spring-boot:run` — ejecuta la aplicación.
@@ -137,3 +137,4 @@ Ya conozco algunos temas. Antes de explicar un tema, Claude me pregunta si quier
 - **Bloque 3**: proyecto creado con Spring Initializr, arquitectura en capas, `BigDecimal` para dinero, `Optional`, `@PostConstruct`/`@PreDestroy`, scope prototype. PR #2 fusionada en `main`. Pendientes heredados: las tres anotaciones de `@SpringBootApplication`, `@Configuration` y `@Bean` (nunca practicados), `application.properties`/`.yml`.
 - **Bloque 4** (práctica terminada; cierre pendiente): persistencia con Spring Data JPA. Decisión: PostgreSQL como base de datos (no H2). Vimos entidades y relaciones (lado propietario e inverso, `fetch`, `cascade`), `JpaRepository` (la interfaz vacía, el proxy y `SimpleJpaRepository`), consultas por nombre, JPQL con `@Query` y `@Param`, `JOIN`, `LEFT JOIN` y `JOIN FETCH`. Decisión de diseño: relaciones en `LAZY` y `JOIN FETCH` donde haga falta. Pendientes: las tres anotaciones de `@SpringBootApplication`, `@Configuration` y `@Bean` (se dejaron para el final del bloque), preguntas de relación de cierre, y `application.properties` (va en el Bloque 5, junto con la conexión a PostgreSQL). Por investigar con el dueño: si un producto tiene uno o varios proveedores.
 - **Bloque 5** (práctica terminada el 2026-12-17; rama `feat/conexion-postgres-flyway`): conexión a PostgreSQL, diferencias entre desarrollo y producción, y migraciones con Flyway. Hecho: se leyó el log real de arranque; se provocaron tres errores de conexión (contenedor apagado, clave mala, base inexistente); se agregaron las dos dependencias de Flyway; se vació la base (`docker compose down -v`, opción elegida frente a `baseline` porque los datos eran de prueba); se escribió `V1` (8 tablas); `ddl-auto` pasó a `validate`; se vio `flyway_schema_history`; se probaron dos fallos (atributo sin columna en la base, y checksum con una migración editada); se revisó `application.properties` para producción. Decisión de Yilmer: columnas en español con `@Column(name)` en las entidades (opción B), y nombre de migraciones en inglés. Aplazado: provocar un valor repetido en una columna `unique` (cadena de excepciones), hasta tener controlador y servicio. Pendientes que siguen: las tres anotaciones de `@SpringBootApplication`, `@Configuration` y `@Bean`, y si un producto tiene uno o varios proveedores. Lo que quedó flojo tras la evaluación: un atributo de una entidad es una columna aunque no tenga `@Column` (esta solo la personaliza; `@Transient` lo excluye); `validate` revisa en una sola dirección (entidad hacia tabla); `baseline` (no se practicó); las migraciones también pueden llevar datos. Cambios de dinámica: evaluación al cerrar cada sesión, "claridad al explicar" y feedback sin la siguiente pregunta (reglas arriba).
+- **Reorganización del método** (2026-12-18, entre los Bloques 5 y 6): este archivo pasa a ser la fuente de verdad de las reglas compartidas; los prompts base solo llevan lo propio de cada rol. Teoría y práctica corren en Claude Code sobre la carpeta padre; documentación, en un Project. Cambios: evaluación con rotación de formas, sin opción múltiple y sin mínimo de preguntas; feedback que pide permiso para la siguiente pregunta; preguntar qué parte no se entendió antes de volver a explicar; verificar antes de afirmar cuando sea viable; el modo ausente incluye el formato para el celular; diagnóstico opcional solo en teoría; se elimina la tabla de "conocimiento mío".

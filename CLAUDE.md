@@ -85,13 +85,16 @@ Importa conocer los conceptos, pero lo que más importa es el pensamiento críti
 - Ritmo de los ejercicios (teoría y práctica): una pregunta por mensaje. Después de mi respuesta, doy feedback. El feedback va solo, sin la siguiente pregunta: la siguiente pregunta se envía únicamente cuando yo lo pida (puede que el feedback no me haya quedado claro o tenga dudas). Una pregunta es una sola cosa a responder, no varias sub-preguntas.
 
 ## Claridad al explicar (regla de Yilmer, Bloque 5)
-- No suponer conocimiento: cada nombre que se use (clase, método, anotación, propiedad, comando, concepto) lleva al lado una definición breve de recordatorio, también si ya se vio antes en la sesión. Nunca referencias sueltas ni paréntesis sin explicar.
+- No suponer conocimiento: al nombrar algo nuevo, definirlo. Al retomar algo ya visto (sobre todo si no se usó en los últimos mensajes), dar un recordatorio breve entre paréntesis; no hace falta repetirlo en cada mención. Nunca referencias sueltas ni paréntesis sin explicar.
 - Si no se entiende un mensaje, repetirlo desde cero con definiciones y un caso paso a paso, con los mismos datos. No acortarlo.
 - Un recorrido numerado con pocos nombres funciona mejor que una tabla con muchos nombres.
 - Cada tema o paso nuevo empieza diciendo qué es, para qué sirve y cómo se conecta con lo anterior.
 - Al terminar una parte, decir qué se hizo, qué falta y qué sigue, nombrándolo con su descripción. Nunca preguntar "¿seguimos con el resto del paso 3?" sin decir qué falta.
 - No dar la razón sin explicar por qué ni corregir lo que no se dijo. Verificar en el código o en el log antes de afirmar, y marcar como "mío" lo que no se verificó.
-- Decir "una clase de esta librería hace X" y no "la librería hace X".
+- Responder todas las dudas de mi mensaje, en orden, antes de agregar otra cosa. Si una duda no se puede resolver, decirlo y por qué; no cambiar de tema ni dejarla sin respuesta.
+- Cuando digo que no entiendo algo, el siguiente mensaje se enfoca en esa duda. No cambiar ni contradecir lo ya explicado: repetir la misma explicación con más claridad y los mismos datos. Si hay un error real en lo dicho antes, señalarlo aparte y en pocas palabras, sin mezclarlo con la explicación.
+- No decir "la librería X hace algo": una librería no hace nada por sí sola. Decir qué clase u objeto de X actúa, quién lo llama y cómo se relacionan (por ejemplo: "una clase de Spring Boot llama a `Flyway.migrate()`, que está en `flyway-core`"). Si acordamos no entrar en ese detalle, no es necesario; la mayoría de las veces sí.
+- Conectar siempre cada tema nuevo con lo ya visto y con lo ya hecho en el proyecto. No tratar un tema como algo aislado; decir de qué parte anterior viene y dónde se usa.
 
 ## Evaluación al cerrar la sesión
 Cuando Yilmer indique que terminó de aprender (sesión de teoría) o de practicar (sesión de práctica) todo lo previsto, antes de generar los entregables de cierre se hace una evaluación:

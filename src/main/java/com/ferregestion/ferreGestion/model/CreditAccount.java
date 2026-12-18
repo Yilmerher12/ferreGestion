@@ -13,7 +13,7 @@ public class CreditAccount {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(nullable = false, precision = 12, scale = 2)
+    @Column(name = "saldo", nullable = false, precision = 12, scale = 2)
     private BigDecimal balance;
 
     // Lado propietario: la clave foránea está aquí, y es única (uno a uno).

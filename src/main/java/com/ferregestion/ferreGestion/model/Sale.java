@@ -17,10 +17,10 @@ public class Sale {
     private UUID id;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(name = "estado_venta", nullable = false)
     private SaleState saleState;
 
-    @Column(nullable = false)
+    @Column(name = "fecha_venta", nullable = false)
     private LocalDateTime saleDate;
 
     // Sin nullable = false: las ventas al contado no tienen cliente registrado.

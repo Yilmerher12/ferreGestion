@@ -47,8 +47,12 @@ Reglas para cualquier sesión:
 - Sin analogías. Español neutro. Explicar antes de pedir tareas.
 - Ejemplos siempre de FerreGestión con datos concretos.
 - No dar soluciones ni pistas salvo que yo las pida.
-- Git (cambiado en el Bloque 5, por tiempo): Claude propone y ejecuta las ramas, `git add` y `git commit`, y el título y la descripción de la PR. Antes de cada commit explica con criterio qué archivos agrupa y por qué, y qué mensaje usa y por qué (commits pequeños, un solo propósito, conventional commits); yo reviso, puedo objetar y debo poder razonar cada decisión de Git, pero no tengo que escribir cada comando. Los commits de Claude van sin firma: sin `Co-Authored-By` ni líneas de atribución de Claude. Claude nunca hace `git push` ni el merge: me da el comando y yo lo ejecuto (así las credenciales no pasan por el chat). Nunca se trabaja sobre `main`. Antes de un comando de Git que no haya usado, Claude explica qué hace y qué resultado esperar.
+- Git (cambiado otra vez en la práctica del Bloque 5): Claude propone las ramas, los `git add` y `git commit`, y el título y la descripción de la PR, y me da cada comando con su explicación; yo ejecuto todos. Se commitea cada parte terminada, no al final del bloque, por reversibilidad. Antes de cada commit explica con criterio qué archivos agrupa y por qué, y qué mensaje usa y por qué (commits pequeños, un solo propósito, conventional commits); yo reviso, puedo objetar y debo poder razonar cada decisión de Git, y ejecuto yo cada comando. Los commits de Claude van sin firma: sin `Co-Authored-By` ni líneas de atribución de Claude. Claude nunca hace `git push` ni el merge: me da el comando y yo lo ejecuto (así las credenciales no pasan por el chat). Nunca se trabaja sobre `main`. Antes de un comando de Git que no haya usado, Claude explica qué hace y qué resultado esperar.
 - Modo ausente: si aviso que estoy fuera (por ejemplo, en el celular), sigo siendo el primero en responder, intentar el código y explicar que lo entiendo. Si me trabo al escribirlo, le doy permiso en el chat a Claude para escribirlo. En ese mismo mensaje puedo darle permiso para hacer `git commit`, nunca `git push`, y nunca se pegan credenciales o tokens en el chat. El permiso vale solo para lo que diga en ese mensaje. Los commits de Claude van sin firma: sin `Co-Authored-By` ni líneas de atribución de Claude.
+
+- Comandos (Docker, Maven, Git): los ejecuto yo. La práctica me los da, cada uno con una explicación breve de para qué sirve. Si no entiendo uno, pregunto y se practica.
+- Desvíos: puedo preguntar cosas fuera del tema en los chats de teoría y de práctica. Se responden y después se retoma lo pendiente.
+- Si cambia la dinámica de trabajo, se actualizan este archivo y los prompts de teoría y práctica. Si se entiende algo nuevo o se corrige algo de la teoría, se genera un prompt para que el chat de documentación corrija las guías.
 
 ## Contexto en cada tema nuevo
 - Cada tema o subtema nuevo empieza diciendo qué es, para qué sirve y cómo se relaciona con lo que ya se vio. No se supone que ya lo sé.
@@ -78,6 +82,25 @@ Importa conocer los conceptos, pero lo que más importa es el pensamiento críti
 ## Preguntas de comprobación
 - Nunca preguntar algo cuya respuesta esté escrita en el mismo mensaje o en una tabla que acabo de recibir: eso repite la explicación y no desafía.
 - La pregunta debe pedir un caso nuevo (otros datos de FerreGestión), una decisión con justificación o qué se rompería si cambia algo.
+- Ritmo de los ejercicios (teoría y práctica): una pregunta por mensaje. Después de mi respuesta, doy feedback. El feedback va solo, sin la siguiente pregunta: la siguiente pregunta se envía únicamente cuando yo lo pida (puede que el feedback no me haya quedado claro o tenga dudas). Una pregunta es una sola cosa a responder, no varias sub-preguntas.
+
+## Claridad al explicar (regla de Yilmer, Bloque 5)
+- No suponer conocimiento: cada nombre que se use (clase, método, anotación, propiedad, comando, concepto) lleva al lado una definición breve de recordatorio, también si ya se vio antes en la sesión. Nunca referencias sueltas ni paréntesis sin explicar.
+- Si no se entiende un mensaje, repetirlo desde cero con definiciones y un caso paso a paso, con los mismos datos. No acortarlo.
+- Un recorrido numerado con pocos nombres funciona mejor que una tabla con muchos nombres.
+- Cada tema o paso nuevo empieza diciendo qué es, para qué sirve y cómo se conecta con lo anterior.
+- Al terminar una parte, decir qué se hizo, qué falta y qué sigue, nombrándolo con su descripción. Nunca preguntar "¿seguimos con el resto del paso 3?" sin decir qué falta.
+- No dar la razón sin explicar por qué ni corregir lo que no se dijo. Verificar en el código o en el log antes de afirmar, y marcar como "mío" lo que no se verificó.
+- Decir "una clase de esta librería hace X" y no "la librería hace X".
+
+## Evaluación al cerrar la sesión
+Cuando Yilmer indique que terminó de aprender (sesión de teoría) o de practicar (sesión de práctica) todo lo previsto, antes de generar los entregables de cierre se hace una evaluación:
+- Solo preguntas abiertas. Nada de opción múltiple.
+- Piden criterio: decidir y justificar con datos concretos de FerreGestión, predecir qué se rompe si cambia un dato o un requisito, explicar un error con un caso nuevo, o detectar el error en una afirmación incorrecta que el asistente plantea.
+- Una pregunta por mensaje. Después de su respuesta, feedback: qué parte es correcta y por qué, qué parte es incorrecta o incompleta y por qué, con un caso concreto. El enunciado no contiene la respuesta.
+- Mínimo seis preguntas que cubran todos los temas de la sesión, incluidos los puntos que Yilmer marcó como confusos.
+- Al terminar, una lista corta de qué quedó firme y qué repasar. Esa lista va en "Lo que quedó flojo" del resumen para el siguiente chat.
+- No es examen con nota: sirve para corregir ideas equivocadas antes de seguir.
 
 ## Diagnóstico antes de explicar
 Ya conozco algunos temas. Antes de explicar un tema, Claude me pregunta si quiero repaso, o me hace una pregunta de diagnóstico (de criterio, no de memoria). Si respondo bien, el tema se da por visto y se pasa al siguiente. Si respondo mal o parcial, se explica solo lo que falló.
@@ -92,7 +115,7 @@ Ya conozco algunos temas. Antes de explicar un tema, Claude me pregunta si quier
 - `git switch -c <rama>` — crea una rama nueva y cambia a ella.
 - `git switch main` y `git pull` — vuelven a `main` y la actualizan con lo que hay en GitHub.
 
-## Estado actual del código (final del Bloque 4)
+## Estado actual del código (final del Bloque 5)
 - `model/`: siete entidades JPA con UUID como id: `Product`, `Supplier`, `Category`, `Customer`, `CreditAccount`, `Sale`, `SaleDetail`, y el enum `enums/SaleState` (`PENDIENTE`, `PAGADA`, `FIADA`, `ANULADA`).
 - Relaciones: `Product` N:1 `Supplier`; `Product` N:M `Category` (`@JoinTable` en `Product`, con `Set`); `Sale` N:1 `Customer` (opcional: las ventas al contado no tienen cliente); `Sale` 1:N `SaleDetail` (con `cascade` PERSIST y MERGE, sin REMOVE: las ventas se anulan, no se borran); `SaleDetail` N:1 `Product`; `Customer` 1:1 `CreditAccount` (clave foránea única en `cuentas_fiado`). Lado inverso declarado en las dos direcciones.
 - `fetch`: todos los `@ManyToOne` y el `@OneToOne` propietario están en `LAZY`; las colecciones y `Customer.creditAccount` usan el valor por defecto. Lo que haga falta se trae con `JOIN FETCH` en la consulta.
@@ -100,10 +123,14 @@ Ya conozco algunos temas. Antes de explicar un tema, Claude me pregunta si quier
 - `repository/`: una interfaz por entidad que extiende `JpaRepository<Entidad, UUID>`. `ProductRepository` tiene `findByProductCode`, `findAllByProductStockLessThan` y `findLowStockProducts` (`@Query`, equivalente al anterior, conservado por práctica).
 - `service/PriceGenerator` usa `findByProductCode`. `service/CalculateIVA`, `service/SaleDraft` sin cambios.
 - `controller/`: vacío hasta el Bloque 6.
-- `pom.xml`: `spring-boot-starter-data-jpa` y el driver `postgresql` (runtime).
-- Bloque 5 en curso: `application.properties` lee `DB_URL`, `DB_USER` y `DB_PASSWORD` (de `.env` o del entorno), con `ddl-auto=update` provisional hasta tener migraciones (Flyway, por decidir). Las consultas con `@Query` aún no se validan contra la base: se hace al arrancar por primera vez.
+- Columnas en español: cada atributo de las entidades lleva `@Column(name = "...")` (por ejemplo `Product.productCode` es `codigo_producto`, `Sale.saleState` es `estado_venta`). Al agregar un atributo a una entidad hay que agregar su `@Column(name)` y una migración nueva con esa columna.
+- `pom.xml`: `spring-boot-starter-data-jpa`, el driver `postgresql` (runtime), `spring-boot-starter-flyway` y `flyway-database-postgresql` (sin versión: la fija el BOM de Spring Boot; Flyway 12.4.0).
+- `src/main/resources/db/migration/V1__create_tables.sql`: crea las 8 tablas (las 7 entidades más `productos_categorias`). Flyway la aplica al arrancar y la anota en `flyway_schema_history`. Una migración ya aplicada no se edita (el checksum lo detecta): los cambios van en una migración nueva (`V2`, `V3`...).
+- `application.properties`: lee `DB_URL`, `DB_USER` y `DB_PASSWORD` (de `.env` o del entorno); `ddl-auto=validate` (Hibernate solo compara entidades con tablas; la estructura la crea Flyway); `open-in-view=false`. Dos líneas son solo de desarrollo y no deben llegar a producción (Bloque 15): `spring.jpa.show-sql=true` y `logging.level.org.hibernate.orm.jdbc.bind=TRACE`.
+- Las consultas con `@Query` se validan al arrancar la aplicación contra la base (con `validate` y la base encendida).
 
 ## Historial por bloque
 - **Bloques 1 y 2** (teoría): IoC, beans, `ApplicationContext`, ciclo de vida, `@Component`, `@Autowired`, scopes.
 - **Bloque 3**: proyecto creado con Spring Initializr, arquitectura en capas, `BigDecimal` para dinero, `Optional`, `@PostConstruct`/`@PreDestroy`, scope prototype. PR #2 fusionada en `main`. Pendientes heredados: las tres anotaciones de `@SpringBootApplication`, `@Configuration` y `@Bean` (nunca practicados), `application.properties`/`.yml`.
 - **Bloque 4** (práctica terminada; cierre pendiente): persistencia con Spring Data JPA. Decisión: PostgreSQL como base de datos (no H2). Vimos entidades y relaciones (lado propietario e inverso, `fetch`, `cascade`), `JpaRepository` (la interfaz vacía, el proxy y `SimpleJpaRepository`), consultas por nombre, JPQL con `@Query` y `@Param`, `JOIN`, `LEFT JOIN` y `JOIN FETCH`. Decisión de diseño: relaciones en `LAZY` y `JOIN FETCH` donde haga falta. Pendientes: las tres anotaciones de `@SpringBootApplication`, `@Configuration` y `@Bean` (se dejaron para el final del bloque), preguntas de relación de cierre, y `application.properties` (va en el Bloque 5, junto con la conexión a PostgreSQL). Por investigar con el dueño: si un producto tiene uno o varios proveedores.
+- **Bloque 5** (práctica terminada el 2026-12-17; rama `feat/conexion-postgres-flyway`): conexión a PostgreSQL, diferencias entre desarrollo y producción, y migraciones con Flyway. Hecho: se leyó el log real de arranque; se provocaron tres errores de conexión (contenedor apagado, clave mala, base inexistente); se agregaron las dos dependencias de Flyway; se vació la base (`docker compose down -v`, opción elegida frente a `baseline` porque los datos eran de prueba); se escribió `V1` (8 tablas); `ddl-auto` pasó a `validate`; se vio `flyway_schema_history`; se probaron dos fallos (atributo sin columna en la base, y checksum con una migración editada); se revisó `application.properties` para producción. Decisión de Yilmer: columnas en español con `@Column(name)` en las entidades (opción B), y nombre de migraciones en inglés. Aplazado: provocar un valor repetido en una columna `unique` (cadena de excepciones), hasta tener controlador y servicio. Pendientes que siguen: las tres anotaciones de `@SpringBootApplication`, `@Configuration` y `@Bean`, y si un producto tiene uno o varios proveedores. Lo que quedó flojo tras la evaluación: un atributo de una entidad es una columna aunque no tenga `@Column` (esta solo la personaliza; `@Transient` lo excluye); `validate` revisa en una sola dirección (entidad hacia tabla); `baseline` (no se practicó); las migraciones también pueden llevar datos. Cambios de dinámica: evaluación al cerrar cada sesión, "claridad al explicar" y feedback sin la siguiente pregunta (reglas arriba).

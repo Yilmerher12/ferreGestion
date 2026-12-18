@@ -14,7 +14,7 @@ public class Category {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(nullable = false, unique = true, length = 50)
+    @Column(name = "nombre_categoria", nullable = false, unique = true, length = 50)
     private String categoryName;
 
     // Lado inverso: la relación la escribe Product.categorySet

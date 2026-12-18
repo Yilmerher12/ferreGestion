@@ -14,10 +14,10 @@ public class Supplier {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(nullable = false, unique = true)
+    @Column(name = "nombre_proveedor", nullable = false, unique = true)
     private String supplierName;
 
-    @Column(nullable = false, length = 15)
+    @Column(name = "telefono_proveedor", nullable = false, length = 15)
     private String phoneNumber;
 
     // Lado inverso. Sin cascade: borrar un proveedor no debe borrar sus productos.

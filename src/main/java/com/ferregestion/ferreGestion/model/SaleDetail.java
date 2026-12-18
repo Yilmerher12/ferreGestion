@@ -13,11 +13,11 @@ public class SaleDetail {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(nullable = false)
+    @Column(name = "cantidad", nullable = false)
     private int quantity;
 
     // Precio unitario copiado de Product al momento de la venta.
-    @Column(nullable = false, precision = 12, scale = 2)
+    @Column(name = "precio_momento", nullable = false, precision = 12, scale = 2)
     private BigDecimal momentPrice;
 
     // Sin cascade: el producto existe por su cuenta.

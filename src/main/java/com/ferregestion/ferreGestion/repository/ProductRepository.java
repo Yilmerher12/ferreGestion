@@ -25,8 +25,8 @@ public interface ProductRepository extends JpaRepository<Product, UUID> {
     List<Product> findAllByProductStockLessThan(int minimum);
 
     // Lista completa con el proveedor cargado: evita el error LAZY y las N+1 consultas.
-    @Query("SELECT p FROM Product p JOIN FETCH p.supplier")
-    List<Product> findAllWithSupplier();
+    @Query("SELECT p FROM Product p JOIN FETCH p.supplier WHERE p.active = :active")
+    List<Product> findAllByActiveWithSupplier(@Param("active") boolean active);
 
     // Otra forma de generar la misma consulta (Se mantiene por práctica)
     @Query("SELECT p FROM Product p WHERE p.productStock < :minimum")

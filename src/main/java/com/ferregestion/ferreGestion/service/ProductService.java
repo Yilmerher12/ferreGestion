@@ -37,8 +37,8 @@ public class ProductService {
         return productRepository.findByProductCodeWithSupplier(code);
     }
 
-    public List<Product> findAll() {
-        return productRepository.findAllWithSupplier();
+    public List<Product> findAll(boolean active) {
+        return productRepository.findAllByActiveWithSupplier(active);
     }
 
     public Optional<Product> update(String code, ProductUpdateRequest request) {

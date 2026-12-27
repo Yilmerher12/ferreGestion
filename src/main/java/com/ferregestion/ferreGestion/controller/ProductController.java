@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -32,6 +34,15 @@ public class ProductController {
         }
         return ResponseEntity.ok(ProductResponse.from(product.get()));
 
+    }
+
+    @GetMapping("/productos")
+    public ResponseEntity<List<ProductResponse>> findAll() {
+        List<ProductResponse> responses = new ArrayList<>();
+        for (Product product : productService.findAll()) {
+            responses.add(ProductResponse.from(product));
+        }
+        return ResponseEntity.ok(responses);
     }
 
     @PostMapping("/productos")

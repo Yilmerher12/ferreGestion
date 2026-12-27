@@ -32,6 +32,10 @@ public class ProductService {
         return productRepository.findByProductCodeWithSupplier(code);
     }
 
+    public List<Product> findAll() {
+        return productRepository.findAllWithSupplier();
+    }
+
     public Product create(ProductRequest productRequest) {
         if (productRepository.findByProductCode(productRequest.productCode()).isPresent()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "El código ya existe");

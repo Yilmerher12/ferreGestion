@@ -2,11 +2,14 @@ package com.ferregestion.ferreGestion.controller;
 
 import com.ferregestion.ferreGestion.dto.ProductRequest;
 import com.ferregestion.ferreGestion.dto.ProductResponse;
+import com.ferregestion.ferreGestion.dto.ProductUpdateRequest;
 import com.ferregestion.ferreGestion.model.Product;
 import com.ferregestion.ferreGestion.service.ProductService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -43,6 +46,23 @@ public class ProductController {
             responses.add(ProductResponse.from(product));
         }
         return ResponseEntity.ok(responses);
+    }
+
+    @PatchMapping("/productos/{productCode}")
+    public ResponseEntity<ProductResponse> update(@PathVariable String productCode, @RequestBody ProductUpdateRequest request) {
+        Optional<Product> product = productService.update(productCode, request);
+        if (product.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(ProductResponse.from(product.get()));
+    }
+
+    @DeleteMapping("/productos/{productCode}")
+    public ResponseEntity<Void> delete(@PathVariable String productCode) {
+        if (!productService.delete(productCode)) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/productos")

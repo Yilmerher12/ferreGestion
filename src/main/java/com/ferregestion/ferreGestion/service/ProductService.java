@@ -1,11 +1,13 @@
 package com.ferregestion.ferreGestion.service;
 
 import com.ferregestion.ferreGestion.dto.ProductRequest;
+import com.ferregestion.ferreGestion.dto.ProductUpdateRequest;
 import com.ferregestion.ferreGestion.model.Category;
 import com.ferregestion.ferreGestion.model.Product;
 import com.ferregestion.ferreGestion.model.Supplier;
 import com.ferregestion.ferreGestion.repository.CategoryRepository;
 import com.ferregestion.ferreGestion.repository.ProductRepository;
+import com.ferregestion.ferreGestion.repository.SaleDetailRepository;
 import com.ferregestion.ferreGestion.repository.SupplierRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -19,13 +21,16 @@ public class ProductService {
     private final ProductRepository productRepository;
     private final SupplierRepository supplierRepository;
     private final CategoryRepository categoryRepository;
+    private final SaleDetailRepository saleDetailRepository;
 
     public ProductService(ProductRepository productRepository,
                           SupplierRepository supplierRepository,
-                          CategoryRepository categoryRepository) {
+                          CategoryRepository categoryRepository,
+                          SaleDetailRepository saleDetailRepository) {
         this.productRepository = productRepository;
         this.supplierRepository = supplierRepository;
         this.categoryRepository = categoryRepository;
+        this.saleDetailRepository = saleDetailRepository;
     }
 
     public Optional<Product> findByCode(String code) {
@@ -34,6 +39,41 @@ public class ProductService {
 
     public List<Product> findAll() {
         return productRepository.findAllWithSupplier();
+    }
+
+    public Optional<Product> update(String code, ProductUpdateRequest request) {
+        Optional<Product> found = productRepository.findByProductCodeWithSupplier(code);
+        if (found.isEmpty()) {
+            return found;
+        }
+
+        Product product = found.get();
+        if (request.productName() != null) {
+            product.setProductName(request.productName());
+        }
+        if (request.productPrice() != null) {
+            product.setProductPrice(request.productPrice());
+        }
+        // Se devuelve el objeto ya cargado: la copia que entrega save puede no traer el proveedor.
+        productRepository.save(product);
+        return found;
+    }
+
+    // Devuelve false si el código no existe.
+    public boolean delete(String code) {
+        Optional<Product> found = productRepository.findByProductCode(code);
+        if (found.isEmpty()) {
+            return false;
+        }
+
+        Product product = found.get();
+        if (saleDetailRepository.existsByProduct(product)) {
+            product.setActive(false);
+            productRepository.save(product);
+        } else {
+            productRepository.delete(product);
+        }
+        return true;
     }
 
     public Product create(ProductRequest productRequest) {
@@ -52,6 +92,7 @@ public class ProductService {
         }
 
         Product product = new Product();
+        
         product.setProductCode(productRequest.productCode());
         product.setProductName(productRequest.productName());
         product.setProductPrice(productRequest.productPrice());

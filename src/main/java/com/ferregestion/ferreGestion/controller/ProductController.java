@@ -1,5 +1,6 @@
 package com.ferregestion.ferreGestion.controller;
 
+import com.ferregestion.ferreGestion.dto.ProductRequest;
 import com.ferregestion.ferreGestion.dto.ProductResponse;
 import com.ferregestion.ferreGestion.model.Product;
 import com.ferregestion.ferreGestion.service.ProductService;
@@ -7,6 +8,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Optional;
@@ -29,5 +32,11 @@ public class ProductController {
         }
         return ResponseEntity.ok(ProductResponse.from(product.get()));
 
+    }
+
+    @PostMapping("/productos")
+    public ResponseEntity<ProductResponse> create(@RequestBody ProductRequest productRequest) {
+        Product product = productService.create(productRequest);
+        return ResponseEntity.status(HttpStatus.CREATED).body(ProductResponse.from(product));
     }
 }

@@ -14,7 +14,19 @@ public interface ProductRepository extends JpaRepository<Product, UUID> {
 
     Optional<Product> findByProductCode(String productCode);
 
+    // Trae el proveedor en la misma consulta para poder leerlo con la sesión cerrada.
+    @Query("""
+            SELECT p FROM Product p
+            JOIN FETCH p.supplier
+            WHERE p.productCode = :code
+            """)
+    Optional<Product> findByProductCodeWithSupplier(@Param("code") String code);
+
     List<Product> findAllByProductStockLessThan(int minimum);
+
+    // Lista completa con el proveedor cargado: evita el error LAZY y las N+1 consultas.
+    @Query("SELECT p FROM Product p JOIN FETCH p.supplier WHERE p.active = :active")
+    List<Product> findAllByActiveWithSupplier(@Param("active") boolean active);
 
     // Otra forma de generar la misma consulta (Se mantiene por práctica)
     @Query("SELECT p FROM Product p WHERE p.productStock < :minimum")

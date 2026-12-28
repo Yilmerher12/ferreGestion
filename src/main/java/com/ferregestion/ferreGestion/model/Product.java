@@ -27,6 +27,10 @@ public class Product {
     @Column(name = "stock_producto", nullable = false)
     private int productStock;
 
+    // Falso cuando el producto se retira pero tiene ventas en el historial.
+    @Column(name = "activo", nullable = false)
+    private boolean active = true;
+
     // Todo producto tiene un proveedor. Sin cascade: el proveedor existe por su cuenta.
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "proveedor_id", nullable = false)
@@ -78,6 +82,14 @@ public class Product {
 
     public void setProductStock(int productStock) {
         this.productStock = productStock;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 
     public Supplier getSupplier() {

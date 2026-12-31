@@ -5,6 +5,7 @@ import com.ferregestion.ferreGestion.dto.SupplierResponse;
 import com.ferregestion.ferreGestion.model.Supplier;
 import com.ferregestion.ferreGestion.service.ProductService;
 import com.ferregestion.ferreGestion.service.SupplierService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
@@ -24,7 +25,7 @@ public class SupplierController {
     }
 
     @PostMapping("/proveedores")
-    public ResponseEntity<SupplierResponse> create(@RequestBody SupplierRequest supplierRequest){
+    public ResponseEntity<SupplierResponse> create(@Valid @RequestBody SupplierRequest supplierRequest){
        Supplier supplier = supplierService.create(supplierRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(SupplierResponse.from(supplier));
     }

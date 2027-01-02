@@ -24,6 +24,12 @@ public interface ProductRepository extends JpaRepository<Product, UUID> {
 
     List<Product> findAllByProductStockLessThan(int minimum);
 
+    // ¿Algún producto usa esta categoría? Spring Data arma la consulta desde el nombre.
+    boolean existsByCategorySet_Id(UUID categoryId);
+
+    // ¿Algún producto (activo o no) es de este proveedor?
+    boolean existsBySupplier_Id(UUID supplierId);
+
     // Lista completa con el proveedor cargado: evita el error LAZY y las N+1 consultas.
     @Query("SELECT p FROM Product p JOIN FETCH p.supplier WHERE p.active = :active")
     List<Product> findAllByActiveWithSupplier(@Param("active") boolean active);

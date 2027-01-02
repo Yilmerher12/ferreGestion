@@ -8,4 +8,5 @@ import java.util.UUID;
 
 public interface CreditAccountRepository extends JpaRepository<CreditAccount, UUID> {
 
+    boolean existsByCustomer_Id(UUID customerId);
 }

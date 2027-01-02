@@ -5,6 +5,8 @@ import com.ferregestion.ferreGestion.dto.ProductResponse;
 import com.ferregestion.ferreGestion.dto.ProductUpdateRequest;
 import com.ferregestion.ferreGestion.model.Product;
 import com.ferregestion.ferreGestion.service.ProductService;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Pattern;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -31,7 +33,9 @@ public class ProductController {
     }
 
     @GetMapping("/productos/{productCode}")
-    public ResponseEntity<ProductResponse> findByProductCode(@PathVariable String productCode){
+    public ResponseEntity<ProductResponse> findByProductCode(
+            @PathVariable @Pattern(regexp = "^[A-Z]{4}-\\d{3}$") String productCode
+    ){
         Optional<Product> product = productService.findByCode(productCode);
         if(product.isEmpty()) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
@@ -51,7 +55,9 @@ public class ProductController {
     }
 
     @PatchMapping("/productos/{productCode}")
-    public ResponseEntity<ProductResponse> update(@PathVariable String productCode, @RequestBody ProductUpdateRequest request) {
+    public ResponseEntity<ProductResponse> update(
+            @PathVariable @Pattern(regexp = "^[A-Z]{4}-\\d{3}$") String productCode, @Valid @RequestBody ProductUpdateRequest request
+    ) {
         Optional<Product> product = productService.update(productCode, request);
         if (product.isEmpty()) {
             return ResponseEntity.notFound().build();
@@ -60,7 +66,9 @@ public class ProductController {
     }
 
     @DeleteMapping("/productos/{productCode}")
-    public ResponseEntity<Void> delete(@PathVariable String productCode) {
+    public ResponseEntity<Void> delete(
+            @PathVariable @Pattern(regexp = "^[A-Z]{4}-\\d{3}$") String productCode
+    ) {
         if (!productService.delete(productCode)) {
             return ResponseEntity.notFound().build();
         }
@@ -68,7 +76,9 @@ public class ProductController {
     }
 
     @PostMapping("/productos")
-    public ResponseEntity<ProductResponse> create(@RequestBody ProductRequest productRequest) {
+    public ResponseEntity<ProductResponse> create(
+            @Valid @RequestBody ProductRequest productRequest
+    ) {
         Product product = productService.create(productRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(ProductResponse.from(product));
     }

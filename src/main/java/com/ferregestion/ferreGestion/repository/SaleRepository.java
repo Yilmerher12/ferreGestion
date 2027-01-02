@@ -8,4 +8,5 @@ import java.util.UUID;
 
 public interface SaleRepository extends JpaRepository<Sale, UUID> {
 
+    boolean existsByCustomer_Id(UUID customerId);
 }
